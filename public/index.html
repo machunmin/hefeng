@@ -53,8 +53,8 @@
 
   body.light-mode {
     --bg-gradient: linear-gradient(160deg, #e8f1fb 0%, #f2f6fb 50%, #e4edf8 100%);
-    --surface: rgba(255, 255, 255, 0.82);
-    --surface-hover: rgba(255, 255, 255, 0.96);
+    --surface: rgba(255, 255, 255, 0.84);
+    --surface-hover: rgba(255, 255, 255, 0.97);
     --surface-solid: #ffffff;
     --surface-elevated: rgba(255, 255, 255, 0.99);
     --border: rgba(22, 50, 84, 0.1);
@@ -70,17 +70,13 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   html, body {
     min-height: 100%;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-    background: var(--bg-gradient);
-    background-attachment: fixed;
-    color: var(--text-primary);
-    -webkit-font-smoothing: antialiased;
+    background: var(--bg-gradient); background-attachment: fixed;
+    color: var(--text-primary); -webkit-font-smoothing: antialiased;
     transition: background 0.5s ease, color 0.3s ease;
   }
-
   button, input, select, textarea { font-family: inherit; color: inherit; }
 
   ::-webkit-scrollbar { width: 7px; height: 7px; }
@@ -91,10 +87,7 @@
   .app-shell { max-width: 1320px; margin: 0 auto; padding: 18px 20px 44px; }
 
   /* Topbar */
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; margin-bottom: 12px; flex-wrap: wrap;
-  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
   .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
   .brand-mark {
     width: 40px; height: 40px; border-radius: 13px;
@@ -114,46 +107,32 @@
   .source-badge.live .source-dot { background: var(--good); }
   .source-badge.file .source-dot { background: var(--accent); }
 
-  /* Direct Search Bar */
-  .search-wrap {
-    position: relative; display: flex; align-items: center; gap: 6px;
-    flex: 1 1 280px; max-width: 440px;
-  }
-  .search-box {
-    position: relative; flex: 1; display: flex; align-items: center;
-  }
+  /* Direct Search */
+  .search-wrap { position: relative; display: flex; align-items: center; gap: 6px; flex: 1 1 280px; max-width: 440px; }
+  .search-box { position: relative; flex: 1; display: flex; align-items: center; }
   .search-input {
     width: 100%; height: 38px; padding: 0 38px 0 34px; border-radius: 12px;
     border: 1px solid var(--border-strong); background: var(--surface);
     color: var(--text-primary); font-size: 13px; outline: none;
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    transition: all 0.2s ease;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: all 0.2s ease;
   }
   .search-input::placeholder { color: var(--text-muted); }
   .search-input:focus { border-color: var(--accent); background: var(--surface-hover); }
-  .search-icon {
-    position: absolute; left: 11px; color: var(--text-muted); pointer-events: none;
-    display: grid; place-items: center;
-  }
+  .search-icon { position: absolute; left: 11px; color: var(--text-muted); pointer-events: none; display: grid; place-items: center; }
   .search-go {
     position: absolute; right: 5px; width: 28px; height: 28px; border-radius: 8px;
     border: none; background: var(--accent-soft); color: var(--text-primary);
     cursor: pointer; display: grid; place-items: center; transition: all 0.18s ease;
   }
   .search-go:hover { background: var(--accent); color: #fff; }
-
   .search-dropdown {
     position: absolute; top: calc(100% + 6px); left: 0; right: 0;
     background: var(--surface-elevated); border: 1px solid var(--border-strong);
-    border-radius: 14px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
-    padding: 6px; z-index: 60; backdrop-filter: blur(16px);
-    max-height: 280px; overflow-y: auto; display: none;
+    border-radius: 14px; box-shadow: 0 18px 44px rgba(0,0,0,0.36);
+    padding: 6px; z-index: 60; backdrop-filter: blur(16px); max-height: 280px; overflow-y: auto; display: none;
   }
   .search-dropdown.open { display: block; }
-  .search-opt {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 9px 11px; border-radius: 9px; cursor: pointer; transition: background 0.15s ease;
-  }
+  .search-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 9px; cursor: pointer; transition: background 0.15s ease; }
   .search-opt:hover { background: var(--accent-soft); }
   .search-opt-name { font-size: 13.5px; font-weight: 600; }
   .search-opt-sub { font-size: 11.5px; color: var(--text-muted); }
@@ -165,8 +144,7 @@
     display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 12px;
     border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
     color: var(--text-primary); font-size: 13px; font-weight: 500; cursor: pointer;
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: all 0.2s ease;
-    white-space: nowrap;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: all 0.2s ease; white-space: nowrap;
   }
   .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); transform: translateY(-1px); }
   .btn:active { transform: translateY(0); }
@@ -177,27 +155,71 @@
   .btn-locate.locating svg { animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Quick Favorites Bar */
-  .fav-bar {
-    display: flex; align-items: center; gap: 7px; margin-bottom: 16px;
-    overflow-x: auto; padding-bottom: 4px;
-  }
+  /* Favorites Bar */
+  .fav-bar { display: flex; align-items: center; gap: 7px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px; }
   .fav-label { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; margin-right: 2px; }
   .fav-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    height: 30px; padding: 0 11px; border-radius: 99px;
-    border: 1px solid var(--border); background: var(--surface);
+    display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px;
+    border-radius: 99px; border: 1px solid var(--border); background: var(--surface);
     font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
     backdrop-filter: blur(14px); transition: all 0.18s ease;
   }
   .fav-chip:hover { background: var(--surface-hover); border-color: var(--border-strong); }
   .fav-chip.active { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
-  .fav-remove {
-    display: inline-grid; place-items: center; width: 15px; height: 15px;
-    border-radius: 50%; font-size: 11px; color: var(--text-muted); line-height: 1;
-  }
-  .fav-remove:hover { background: rgba(248, 113, 113, 0.25); color: #fff; }
+  .fav-remove { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; font-size: 11px; color: var(--text-muted); line-height: 1; }
+  .fav-remove:hover { background: rgba(248,113,113,0.25); color: #fff; }
 
+  /* Extreme Weather Alert Banner */
+  .alert-banner {
+    margin-bottom: 16px; border-radius: 16px;
+    border: 1.5px solid var(--alert-border, rgba(251,146,60,0.65));
+    background: var(--alert-bg, rgba(234,88,12,0.22));
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative; overflow: hidden;
+  }
+  .alert-banner:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(0,0,0,0.26); }
+  .alert-banner::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: var(--alert-accent, #f97316);
+  }
+  .alert-left { display: flex; align-items: center; gap: 12px; min-width: 0; padding-left: 6px; }
+  .alert-icon-wrap {
+    width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+    background: var(--alert-accent, #f97316); color: #fff;
+    display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    animation: alertPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes alertPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .alert-text-wrap { min-width: 0; }
+  .alert-headline-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .alert-badge {
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    background: var(--alert-accent, #f97316); color: #fff; letter-spacing: 0.3px;
+  }
+  .alert-headline { font-size: 14.5px; font-weight: 700; color: var(--text-primary); }
+  .alert-sub {
+    font-size: 12px; color: var(--text-secondary); margin-top: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 780px;
+  }
+  .alert-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .alert-more-btn {
+    font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.22); white-space: nowrap;
+  }
+  body.light-mode .alert-more-btn { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.12); }
+  .alert-close {
+    width: 28px; height: 28px; border-radius: 8px; border: none; background: transparent;
+    color: var(--text-secondary); cursor: pointer; font-size: 15px; display: grid; place-items: center;
+  }
+  .alert-close:hover { background: rgba(255,255,255,0.18); color: var(--text-primary); }
+
+  /* Card */
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
     backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
@@ -208,16 +230,13 @@
   .card-title svg { color: var(--accent); flex-shrink: 0; }
   .card-meta { font-size: 12px; color: var(--text-muted); }
 
+  /* Hero */
   .hero-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-bottom: 16px; }
   .hero-main { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
   .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
   .location-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .location-name { font-size: 28px; font-weight: 700; letter-spacing: 0.3px; }
-  .location-tag {
-    font-size: 11.5px; color: var(--text-secondary); padding: 2px 8px;
-    border-radius: 99px; border: 1px solid var(--border); background: rgba(255,255,255,0.06);
-    font-variant-numeric: tabular-nums;
-  }
+  .location-tag { font-size: 11.5px; color: var(--text-secondary); padding: 2px 8px; border-radius: 99px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); font-variant-numeric: tabular-nums; }
   .star-btn {
     height: 26px; padding: 0 9px; border-radius: 99px; border: 1px solid var(--border);
     background: rgba(255,255,255,0.07); font-size: 11.5px; cursor: pointer;
@@ -226,7 +245,6 @@
   .star-btn:hover { background: var(--surface-hover); }
   .star-btn.starred { border-color: rgba(251,191,36,0.55); background: rgba(251,191,36,0.16); color: #fde68a; }
   body.light-mode .star-btn.starred { color: #b45309; background: rgba(251,191,36,0.2); }
-
   .date-subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
   .hero-temp-row { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
   .hero-temp { font-size: 68px; font-weight: 300; line-height: 1; letter-spacing: -2.5px; font-variant-numeric: tabular-nums; }
@@ -242,6 +260,7 @@
   .metric-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
   .metric-value { font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+  /* Insights */
   .insights-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
   .insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .insight-stat { padding: 12px 13px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.055); border: 1px solid var(--border); }
@@ -254,15 +273,45 @@
   .insight-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
   .advice-box { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.55; }
 
+  /* Air Quality Card (AQI / PM2.5) */
+  .aqi-card { margin-bottom: 16px; }
+  .aqi-layout { display: grid; grid-template-columns: 220px 1fr 290px; gap: 18px; align-items: center; }
+  .aqi-gauge-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 6px 0; }
+  .aqi-svg-box { position: relative; width: 152px; height: 116px; display: grid; place-items: center; }
+  .aqi-svg-box svg { width: 100%; height: 100%; display: block; }
+  .aqi-center { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; }
+  .aqi-num { font-size: 36px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .aqi-cat { display: inline-block; margin-top: 5px; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #fff; }
+  .aqi-primary-tag { font-size: 11.5px; color: var(--text-secondary); text-align: center; }
+
+  .pollutant-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .pol-tile { padding: 11px 12px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.055); border: 1px solid var(--border); }
+  body.light-mode .pol-tile { background: rgba(20,50,90,0.03); }
+  .pol-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+  .pol-name { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+  .pol-unit { font-size: 10.5px; color: var(--text-muted); }
+  .pol-val { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pol-bar-track { height: 4px; border-radius: 99px; background: rgba(255,255,255,0.12); margin-top: 7px; overflow: hidden; }
+  body.light-mode .pol-bar-track { background: rgba(20,50,90,0.1); }
+  .pol-bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+
+  .aqi-advice-wrap {
+    padding: 13px 14px; border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.055); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px; height: 100%; justify-content: center;
+  }
+  body.light-mode .aqi-advice-wrap { background: rgba(20,50,90,0.03); }
+  .aqi-advice-item { font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+  .aqi-advice-item strong { color: var(--text-primary); font-weight: 600; }
+
+  /* Segmented */
   .seg-group { display: inline-flex; padding: 3px; border-radius: 10px; background: rgba(0,0,0,0.16); border: 1px solid var(--border); }
   body.light-mode .seg-group { background: rgba(20,50,90,0.06); }
-  .seg-btn {
-    padding: 5px 11px; font-size: 12px; font-weight: 500; border: none;
-    background: transparent; color: var(--text-secondary); border-radius: 7px; cursor: pointer; transition: all 0.2s ease;
-  }
+  .seg-btn { padding: 5px 11px; font-size: 12px; font-weight: 500; border: none; background: transparent; color: var(--text-secondary); border-radius: 7px; cursor: pointer; transition: all 0.2s ease; }
   .seg-btn.active { background: var(--surface-hover); color: var(--text-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
   body.light-mode .seg-btn.active { background: #ffffff; color: var(--accent); }
 
+  /* Hourly */
   .hourly-card { margin-bottom: 16px; }
   .hourly-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
   .hourly-item {
@@ -279,27 +328,26 @@
   .hourly-pop { font-size: 11px; color: var(--rain); min-height: 15px; font-weight: 500; }
   .hourly-wind { font-size: 11px; color: var(--text-muted); }
 
+  /* Chart */
   .chart-card { margin-bottom: 16px; }
   .chart-legend { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; color: var(--text-secondary); }
   .legend-item { display: inline-flex; align-items: center; gap: 6px; }
   .legend-swatch { width: 10px; height: 10px; border-radius: 3px; }
   .chart-wrap { position: relative; width: 100%; height: 270px; }
   canvas#trendCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
-
   .chart-tooltip {
     position: absolute; pointer-events: none; min-width: 176px; padding: 10px 12px;
     border-radius: 12px; background: var(--surface-elevated); border: 1px solid var(--border-strong);
     box-shadow: 0 12px 30px rgba(0,0,0,0.28); font-size: 12px; line-height: 1.5;
-    opacity: 0; transform: translate(-50%, -105%); transition: opacity 0.14s ease;
-    z-index: 20; backdrop-filter: blur(12px);
+    opacity: 0; transform: translate(-50%, -105%); transition: opacity 0.14s ease; z-index: 20; backdrop-filter: blur(12px);
   }
   .chart-tooltip.visible { opacity: 1; }
   .tt-date { font-weight: 600; margin-bottom: 4px; color: var(--text-primary); }
   .tt-row { display: flex; justify-content: space-between; gap: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
   .tt-row strong { color: var(--text-primary); }
 
+  /* Daily + Detail */
   .forecast-grid { display: grid; grid-template-columns: 1.28fr 0.92fr; gap: 16px; align-items: start; }
-
   .daily-list { display: flex; flex-direction: column; gap: 4px; max-height: 640px; overflow-y: auto; padding-right: 4px; }
   .daily-row {
     display: grid; grid-template-columns: 98px 42px 58px 52px 1fr 48px;
@@ -325,8 +373,7 @@
   .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
   .cal-cell {
     padding: 9px 6px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.045);
-    display: flex; flex-direction: column; align-items: center; gap: 5px;
-    cursor: pointer; transition: all 0.18s ease; font-variant-numeric: tabular-nums;
+    display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; transition: all 0.18s ease; font-variant-numeric: tabular-nums;
   }
   body.light-mode .cal-cell { background: rgba(20,50,90,0.025); }
   .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
@@ -366,25 +413,22 @@
   .uv-bar { height: 5px; border-radius: 99px; margin-top: 6px; background: linear-gradient(90deg, #34d399 0%, #fbbf24 38%, #f97316 68%, #ef4444 100%); position: relative; }
   .uv-dot { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 2px solid #162a42; transform: translate(-50%, -50%); box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
 
-  /* Modal */
+  /* Modals */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(5,12,24,0.62); backdrop-filter: blur(8px);
+    position: fixed; inset: 0; background: rgba(5,12,24,0.64); backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center;
     padding: 16px; z-index: 100;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+    width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto;
     border-radius: 22px; background: var(--surface-solid); border: 1px solid var(--border-strong);
     box-shadow: 0 28px 64px rgba(0,0,0,0.45); padding: 24px; color: var(--text-primary);
   }
   .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   .modal-title { font-size: 18px; font-weight: 700; }
   .tabs { display: flex; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-  .tab-btn {
-    padding: 7px 14px; border-radius: 9px; border: 1px solid transparent;
-    background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 500; cursor: pointer;
-  }
+  .tab-btn { padding: 7px 14px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 500; cursor: pointer; }
   .tab-btn.active { background: var(--accent-soft); border-color: var(--border); color: var(--text-primary); }
   .tab-pane { display: none; }
   .tab-pane.active { display: block; }
@@ -398,15 +442,8 @@
   .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
   .textarea { min-height: 140px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
   .select option { background: var(--surface-solid); color: var(--text-primary); }
-  .hint-box {
-    padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--border);
-    font-size: 12px; line-height: 1.55; color: var(--text-secondary); margin-bottom: 14px;
-  }
-  .error-box {
-    padding: 10px 12px; border-radius: 10px; background: rgba(248,113,113,0.16);
-    border: 1px solid rgba(248,113,113,0.5); font-size: 12.5px; line-height: 1.5;
-    color: #fecaca; margin-bottom: 12px; display: none;
-  }
+  .hint-box { padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--border); font-size: 12px; line-height: 1.55; color: var(--text-secondary); margin-bottom: 14px; }
+  .error-box { padding: 10px 12px; border-radius: 10px; background: rgba(248,113,113,0.16); border: 1px solid rgba(248,113,113,0.5); font-size: 12.5px; line-height: 1.5; color: #fecaca; margin-bottom: 12px; display: none; }
   body.light-mode .error-box { color: #991b1b; }
   .error-box.show { display: block; }
   .check-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-secondary); margin: 8px 0; cursor: pointer; }
@@ -415,12 +452,24 @@
   .file-drop:hover { border-color: var(--accent); background: var(--accent-soft); }
   .file-drop p { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
 
-  .toast-wrap { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: 92vw; }
-  .toast {
-    padding: 10px 16px; border-radius: 12px; background: var(--surface-elevated);
-    border: 1px solid var(--border-strong); box-shadow: 0 12px 32px rgba(0,0,0,0.35);
-    color: var(--text-primary); font-size: 13px; backdrop-filter: blur(12px); animation: toastIn 0.25s ease; text-align: center;
+  /* Alert Detail Cards inside Modal */
+  .alert-detail-card {
+    padding: 14px 16px; border-radius: 14px; margin-bottom: 12px;
+    border: 1.5px solid var(--a-border, rgba(251,146,60,0.5));
+    background: var(--a-bg, rgba(251,146,60,0.1));
   }
+  .alert-detail-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .alert-detail-title { font-size: 15px; font-weight: 700; }
+  .alert-detail-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }
+  .alert-detail-desc { font-size: 13px; line-height: 1.65; color: var(--text-primary); margin-bottom: 10px; white-space: pre-wrap; }
+  .alert-detail-guide {
+    padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,0.14);
+    font-size: 12.5px; line-height: 1.6; color: var(--text-secondary); white-space: pre-wrap;
+  }
+  body.light-mode .alert-detail-guide { background: rgba(0,0,0,0.045); }
+
+  .toast-wrap { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: 92vw; }
+  .toast { padding: 10px 16px; border-radius: 12px; background: var(--surface-elevated); border: 1px solid var(--border-strong); box-shadow: 0 12px 32px rgba(0,0,0,0.35); color: var(--text-primary); font-size: 13px; backdrop-filter: blur(12px); animation: toastIn 0.25s ease; text-align: center; }
   .toast.error { border-color: var(--danger); }
   .toast.success { border-color: var(--good); }
   @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -431,6 +480,8 @@
   @media (max-width: 1080px) {
     .hero-grid, .forecast-grid { grid-template-columns: 1fr; }
     .hero-metrics { grid-template-columns: repeat(3, 1fr); }
+    .aqi-layout { grid-template-columns: 200px 1fr; }
+    .aqi-advice-wrap { grid-column: 1 / -1; }
     .detail-panel { position: static; }
   }
   @media (max-width: 820px) {
@@ -439,7 +490,7 @@
   @media (max-width: 680px) {
     .app-shell { padding: 10px 10px 28px; }
 
-    /* 顶栏：紧凑双行布局（品牌+按钮一行，搜索+定位一行） */
+    /* 顶栏：紧凑双行（品牌+按钮一行，搜索+定位一行） */
     .topbar { gap: 8px; margin-bottom: 8px; }
     .brand { gap: 7px; min-width: 0; flex: 1; }
     .brand-mark { width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; }
@@ -474,14 +525,26 @@
     .fav-chip { height: 24px; padding: 0 8px; font-size: 10.5px; gap: 4px; }
     .fav-remove { width: 13px; height: 13px; font-size: 10px; }
 
+    /* 极端天气预警横幅 */
+    .alert-banner { margin-bottom: 10px; padding: 9px 10px; border-radius: 12px; gap: 8px; }
+    .alert-left { gap: 8px; padding-left: 4px; }
+    .alert-icon-wrap { width: 30px; height: 30px; border-radius: 8px; }
+    .alert-icon-wrap svg { width: 16px; height: 16px; }
+    .alert-headline-row { gap: 5px; }
+    .alert-badge { font-size: 9.5px; padding: 1px 5px; border-radius: 5px; }
+    .alert-headline { font-size: 12.5px; }
+    .alert-sub { font-size: 10.5px; margin-top: 2px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .alert-more-btn { display: none; }
+    .alert-close { width: 24px; height: 24px; font-size: 13px; }
+
     /* 全局卡片与头部 */
-    .card { padding: 12px 12px; border-radius: 14px; }
+    .card { padding: 12px; border-radius: 14px; }
     .card-header { gap: 6px; margin-bottom: 9px; }
     .card-title { font-size: 12.5px; gap: 5px; }
     .card-title svg { width: 14px; height: 14px; }
     .card-meta { font-size: 10px; }
     .hero-grid, .forecast-grid { gap: 10px; margin-bottom: 10px; }
-    .hourly-card, .chart-card { margin-bottom: 10px; }
+    .aqi-card, .hourly-card, .chart-card { margin-bottom: 10px; }
 
     /* 首屏实况卡 */
     .hero-main { gap: 12px; }
@@ -500,7 +563,7 @@
     .hero-icon-box { width: 64px; height: 64px; }
     .hero-icon-box svg { width: 64px; height: 64px; }
 
-    /* 首屏 6 项指标：手机改为紧凑 3×2 */
+    /* 首屏 6 项指标：紧凑 3×2 */
     .hero-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .metric-pill { padding: 7px 6px; border-radius: 9px; min-width: 0; }
     .metric-label { font-size: 9.5px; margin-bottom: 2px; }
@@ -514,6 +577,24 @@
     .insight-val { font-size: 14.5px; }
     .insight-sub { font-size: 9.5px; }
     .advice-box { padding: 8px 10px; font-size: 11px; line-height: 1.45; border-radius: 9px; }
+
+    /* 空气质量 AQI 卡片：手机紧凑 3×2 */
+    .aqi-layout { grid-template-columns: 1fr; gap: 10px; }
+    .aqi-gauge-wrap { padding: 2px 0; gap: 3px; }
+    .aqi-svg-box { width: 122px; height: 92px; }
+    .aqi-center { bottom: 6px; }
+    .aqi-num { font-size: 28px; }
+    .aqi-cat { font-size: 10.5px; padding: 1px 8px; margin-top: 3px; }
+    .aqi-primary-tag { font-size: 10.5px; }
+    .pollutant-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .pol-tile { padding: 7px 8px; border-radius: 9px; min-width: 0; }
+    .pol-top { gap: 3px; margin-bottom: 2px; }
+    .pol-name { font-size: 10px; }
+    .pol-unit { font-size: 8.5px; }
+    .pol-val { font-size: 14.5px; }
+    .pol-bar-track { height: 3px; margin-top: 5px; }
+    .aqi-advice-wrap { padding: 9px 10px; gap: 5px; border-radius: 9px; }
+    .aqi-advice-item { font-size: 11px; line-height: 1.45; }
 
     /* 分段切换标签 */
     .seg-group { padding: 2px; border-radius: 8px; }
@@ -534,7 +615,7 @@
     .chart-wrap { height: 200px; }
     .chart-tooltip { min-width: 140px; max-width: 190px; padding: 7px 9px; font-size: 10.5px; border-radius: 9px; }
 
-    /* 每日列表与日历视图 */
+    /* 每日列表与日历 */
     .daily-list { max-height: 440px; gap: 2px; }
     .daily-row { grid-template-columns: 64px 24px 36px 26px 1fr 26px; gap: 5px; padding: 7px 5px; border-radius: 9px; }
     .day-name-main { font-size: 11.5px; }
@@ -561,7 +642,7 @@
     .detail-temp-main { font-size: 20px; }
     .detail-temp-main span { font-size: 13px; }
     .day-night-split { gap: 6px; margin-bottom: 10px; }
-    .dn-box { padding: 8px 8px; gap: 7px; border-radius: 9px; }
+    .dn-box { padding: 8px; gap: 7px; border-radius: 9px; }
     .dn-box svg { width: 24px; height: 24px; flex-shrink: 0; }
     .dn-label { font-size: 9.5px; }
     .dn-text { font-size: 12px; }
@@ -578,7 +659,7 @@
     .dm-val { font-size: 12px !important; }
     .dm-sub { font-size: 9.5px; margin-top: 2px; }
 
-    /* 弹窗 / 提示 / 页脚 */
+    /* 弹窗 / 预警详情 / 提示 / 页脚 */
     .modal { padding: 16px; border-radius: 16px; }
     .modal-head { margin-bottom: 10px; }
     .modal-title { font-size: 15px; }
@@ -589,7 +670,11 @@
     .input, .select, .textarea { padding: 7px 9px; font-size: 12px; border-radius: 8px; }
     .hint-box, .error-box, .check-row { font-size: 11px; line-height: 1.45; }
     .modal-actions { gap: 6px; margin-top: 12px; }
-    .toast-wrap { bottom: 68px; }
+    .alert-detail-card { padding: 10px 12px; border-radius: 11px; margin-bottom: 9px; }
+    .alert-detail-title { font-size: 13px; }
+    .alert-detail-meta { font-size: 10.5px; margin-bottom: 7px; }
+    .alert-detail-desc { font-size: 11.5px; margin-bottom: 8px; line-height: 1.55; }
+    .alert-detail-guide { padding: 8px 10px; font-size: 11px; line-height: 1.5; }
     .toast { padding: 8px 12px; font-size: 11.5px; border-radius: 10px; }
     .footer-note { font-size: 10px; margin-top: 14px; line-height: 1.5; }
   }
@@ -597,7 +682,7 @@
 </head>
 <body class="theme-clear-day">
 <div class="app-shell">
-  <!-- Top Bar with Direct Search + Auto-Locate -->
+  <!-- Top Bar -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
@@ -658,13 +743,16 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
         </svg>
-        API 设置
+        <span id="settingsBtnLabel">API 设置</span>
       </button>
     </div>
   </header>
 
   <!-- Quick Favorite Cities Bar -->
   <nav class="fav-bar" id="favBar" aria-label="常用城市"></nav>
+
+  <!-- Extreme Weather Alert Banner -->
+  <div id="alertBannerWrap"></div>
 
   <!-- Hero Overview -->
   <section class="hero-grid">
@@ -703,6 +791,20 @@
       <div class="insight-grid" id="insightGrid"></div>
       <div class="advice-box" id="adviceBox">--</div>
     </div>
+  </section>
+
+  <!-- Air Quality (AQI / PM2.5) Section -->
+  <section class="card aqi-card" id="aqiSection">
+    <div class="card-header">
+      <div class="card-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+        </svg>
+        空气质量监测（AQI / PM2.5）
+      </div>
+      <span class="card-meta" id="aqiMeta">--</span>
+    </div>
+    <div class="aqi-layout" id="aqiContent"></div>
   </section>
 
   <!-- Hourly Forecast -->
@@ -762,29 +864,37 @@
           <button class="seg-btn" data-view="calendar">日历视图</button>
         </div>
       </div>
-
       <div id="dailyListView" class="daily-list"></div>
       <div id="dailyCalendarView" class="hidden">
         <div class="calendar-weekdays">
-          <div class="calendar-weekday">一</div>
-          <div class="calendar-weekday">二</div>
-          <div class="calendar-weekday">三</div>
-          <div class="calendar-weekday">四</div>
-          <div class="calendar-weekday">五</div>
-          <div class="calendar-weekday">六</div>
+          <div class="calendar-weekday">一</div><div class="calendar-weekday">二</div><div class="calendar-weekday">三</div>
+          <div class="calendar-weekday">四</div><div class="calendar-weekday">五</div><div class="calendar-weekday">六</div>
           <div class="calendar-weekday">日</div>
         </div>
         <div class="calendar-grid" id="calendarGrid"></div>
       </div>
     </div>
-
     <aside class="card detail-panel" id="detailPanel"></aside>
   </section>
 
   <footer class="footer-note">
-    支持浏览器 GPS 自动定位 + 和风天气 <strong>Weather v1 API</strong> + GeoAPI 城市直搜与反向地名解析。<br/>
-    API 密钥仅保存在你的浏览器本地（可选），不会上传至任何第三方服务器。
+    支持 <strong>Cloudflare Pages 安全代理</strong>（隐藏 API Key）、GPS 自动定位、极端天气预警（<code>weatheralert/v1</code>）与空气质量监测（<code>airquality/v1</code>）。<br/>
+    预警数据仅供参考，请以当地气象部门官方发布为准。
   </footer>
+</div>
+
+<!-- Alert Detail Modal -->
+<div class="modal-backdrop" id="alertModal" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 class="modal-title" id="alertModalTitle">极端天气预警详情</h2>
+      <button class="btn btn-icon" id="btnCloseAlertModal" aria-label="关闭">✕</button>
+    </div>
+    <div id="alertModalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="btnAckAlertModal">知道了</button>
+    </div>
+  </div>
 </div>
 
 <!-- Settings Modal -->
@@ -796,23 +906,24 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="api">和风 v1 API 配置</button>
+      <button class="tab-btn active" data-tab="api">连接设置</button>
       <button class="tab-btn" data-tab="json">导入 / 粘贴 JSON</button>
     </div>
 
-    <!-- Tab 1: API -->
     <div class="tab-pane active" id="tab-api">
-      <div class="hint-box">
-        填写你的和风 <strong>API_HOST</strong> 和 <strong>API_KEY</strong> 后，直接在<strong>页面顶部搜索框</strong>搜城市，或点<strong>「定位」</strong>即可自动切换当地天气（已内置 10 分钟缓存省额度）。
+      <div class="hint-box" id="modeHintBox">
+        填写你的和风 <strong>API_HOST</strong> 和 <strong>API_KEY</strong> 后，直接在页面顶部搜索城市或点击<strong>「定位」</strong>即可切换（已内置 10 分钟缓存省额度）。
       </div>
       <div class="error-box" id="modalErrorBox"></div>
-      <div class="form-group">
-        <label class="form-label" for="inputHost">API_HOST（无需填写 https://）</label>
-        <input class="input" id="inputHost" type="text" placeholder="例如：xxxx.re.qweatherapi.com" autocomplete="off" />
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="inputKey">API_KEY</label>
-        <input class="input" id="inputKey" type="password" placeholder="填写你的和风 API Key" autocomplete="off" />
+      <div id="directCredsGroup">
+        <div class="form-group">
+          <label class="form-label" for="inputHost">API_HOST（无需填写 https://）</label>
+          <input class="input" id="inputHost" type="text" placeholder="例如：xxxx.re.qweatherapi.com" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputKey">API_KEY</label>
+          <input class="input" id="inputKey" type="password" placeholder="填写你的和风 API Key" autocomplete="off" />
+        </div>
       </div>
       <div class="form-group">
         <label class="form-label" for="inputDays">默认预报天数</label>
@@ -822,9 +933,9 @@
           <option value="7">7 天预报 (days=7)</option>
         </select>
       </div>
-      <label class="check-row">
+      <label class="check-row" id="rememberRow">
         <input type="checkbox" id="chkRemember" />
-        记住配置到本地浏览器（localStorage），下次打开自动加载
+        记住配置到本地浏览器（localStorage）
       </label>
       <label class="check-row">
         <input type="checkbox" id="chkAutoLocate" />
@@ -837,10 +948,9 @@
       </div>
     </div>
 
-    <!-- Tab 2: JSON Import -->
     <div class="tab-pane" id="tab-json">
       <div class="hint-box">
-        自动识别<strong>新版 v1 JSON</strong>（包含 <code>days</code> 或 <code>hours</code>）和<strong>旧版 v7 JSON</strong>（包含 <code>daily</code>）。
+        自动识别<strong>新版 v1 JSON</strong>（含 <code>days</code> / <code>hours</code>）与<strong>旧版 v7 JSON</strong>（含 <code>daily</code>）。
       </div>
       <div class="file-drop" id="fileDrop">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);">
@@ -871,7 +981,7 @@
   const STORAGE_KEY = "qweather_dashboard_v1_cfg";
   const FAVS_KEY = "qweather_dashboard_favs_v1";
   const THEME_KEY = "qweather_dashboard_theme_v1";
-  const CACHE_KEY = "qweather_dashboard_cache_v1";
+  const CACHE_KEY = "qweather_dashboard_cache_v2";
   const CACHE_TTL_MS = 10 * 60 * 1000;
   const memCache = new Map();
 
@@ -883,6 +993,8 @@
   ];
 
   const state = {
+    proxyMode: false, // true when hosted on Cloudflare Pages with /api/health -> {mode:"proxy",configured:true}
+    proxyUnconfigured: false, // true when /api/health responded mode:"proxy" but configured:false
     sourceType: "demo",
     cityName: "陇西",
     currentLat: "35.01",
@@ -893,6 +1005,9 @@
     now: null,
     hourly: [],
     daily: [],
+    airQuality: null,
+    alerts: [],
+    dismissedAlertsSig: "",
     range: "all",
     viewMode: "list",
     selectedDate: null,
@@ -900,13 +1015,8 @@
     hoverIndex: -1,
     favs: [],
     apiConfig: {
-      host: "",
-      key: "",
-      days: "30",
-      autoLocate: false,
-      lastLat: "35.01",
-      lastLon: "104.64",
-      lastName: "陇西",
+      host: "", key: "", days: "30", autoLocate: false,
+      lastLat: "35.01", lastLon: "104.64", lastName: "陇西",
     },
   };
 
@@ -919,110 +1029,95 @@
     w: "西风", wnw: "西北偏西风", nw: "西北风", nnw: "西北偏北风",
     none: "无持续风向", vrb: "风向不定",
   };
-
   const MOON_MAP = {
     "new-moon": "新月", "waxing-crescent": "蛾眉月", "first-quarter": "上弦月",
     "waxing-gibbous": "盈凸月", "full-moon": "满月", "waning-gibbous": "亏凸月",
     "last-quarter": "下弦月", "waning-crescent": "残月",
   };
+  const ALERT_SEVERITY_CN = {
+    extreme: "极端预警", severe: "严重预警", moderate: "较重预警", minor: "一般提示", unknown: "气象预警",
+  };
+  const ALERT_COLOR_THEME = {
+    red:    { accent: "#dc2626", bg: "rgba(220,38,38,0.22)", border: "rgba(248,113,113,0.7)", label: "红色" },
+    orange: { accent: "#ea580c", bg: "rgba(234,88,12,0.22)", border: "rgba(251,146,60,0.7)", label: "橙色" },
+    amber:  { accent: "#d97706", bg: "rgba(217,119,6,0.22)", border: "rgba(251,191,36,0.7)", label: "琥珀色" },
+    yellow: { accent: "#ca8a04", bg: "rgba(202,138,4,0.22)", border: "rgba(250,204,21,0.7)", label: "黄色" },
+    blue:   { accent: "#2563eb", bg: "rgba(37,99,235,0.22)", border: "rgba(96,165,250,0.7)", label: "蓝色" },
+    purple: { accent: "#7c3aed", bg: "rgba(124,58,237,0.24)", border: "rgba(167,139,250,0.7)", label: "紫色" },
+    black:  { accent: "#111827", bg: "rgba(17,24,39,0.5)", border: "rgba(156,163,175,0.65)", label: "黑色" },
+    white:  { accent: "#64748b", bg: "rgba(100,116,139,0.22)", border: "rgba(203,213,225,0.65)", label: "白色" },
+    green:  { accent: "#16a34a", bg: "rgba(22,163,74,0.2)", border: "rgba(74,222,128,0.65)", label: "绿色" },
+    gray:   { accent: "#475569", bg: "rgba(71,85,105,0.24)", border: "rgba(148,163,184,0.65)", label: "提示" },
+  };
+  const POLLUTANT_META = {
+    pm2p5: { label: "PM2.5", max: 150 },
+    pm10:  { label: "PM10",  max: 250 },
+    o3:    { label: "O₃ 臭氧", max: 200 },
+    no2:   { label: "NO₂",   max: 120 },
+    so2:   { label: "SO₂",   max: 100 },
+    co:    { label: "CO",    max: 5 },
+  };
 
   function esc(val) {
-    return String(val ?? "")
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    return String(val ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-
   function showToast(msg, type = "info") {
     const el = document.createElement("div");
-    el.className = `toast ${type}`;
-    el.textContent = msg;
+    el.className = `toast ${type}`; el.textContent = msg;
     $("toastWrap").appendChild(el);
-    setTimeout(() => {
-      el.style.opacity = "0"; el.style.transition = "opacity 0.25s ease";
-      setTimeout(() => el.remove(), 260);
-    }, 3400);
+    setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.25s ease"; setTimeout(() => el.remove(), 260); }, 3400);
   }
-
   function setModalError(msg) {
     const box = $("modalErrorBox");
     if (!msg) { box.textContent = ""; box.classList.remove("show"); return; }
     box.textContent = msg; box.classList.add("show");
   }
-
-  function toYMD(d) {
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }
-
-  function parseYMD(str) {
-    const [y, m, d] = String(str).slice(0, 10).split("-").map(Number);
-    return new Date(y, m - 1, d);
-  }
-
+  function toYMD(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+  function parseYMD(str) { const [y, m, d] = String(str).slice(0, 10).split("-").map(Number); return new Date(y, m - 1, d); }
   function parseHHMMToMinutes(str) {
     const m = String(str || "").match(/^(\d{1,2}):(\d{2})$/);
     if (!m) return null;
     return Number(m[1]) * 60 + Number(m[2]);
   }
-
   function isNightAtTime(targetMin, sunriseStr, sunsetStr) {
     const sr = parseHHMMToMinutes(sunriseStr);
     const ss = parseHHMMToMinutes(sunsetStr);
-    if (sr != null && ss != null && ss > sr) {
-      return targetMin < sr || targetMin >= ss;
-    }
+    if (sr != null && ss != null && ss > sr) return targetMin < sr || targetMin >= ss;
     const h = Math.floor(targetMin / 60);
     return h >= 19 || h < 7;
   }
-
   function extractHHMM(isoStr) {
     if (!isoStr) return "--:--";
     if (/Z$/i.test(isoStr)) {
       const dt = new Date(isoStr);
-      if (!Number.isNaN(dt.getTime())) {
-        return `${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}`;
-      }
+      if (!Number.isNaN(dt.getTime())) return `${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}`;
     }
     const m = String(isoStr).match(/T(\d{2}:\d{2})/);
     return m ? m[1] : String(isoStr).slice(0, 5);
   }
-
   function extractDateYMD(isoStr) {
     if (!isoStr) return toYMD(new Date());
-    if (/Z$/i.test(isoStr)) {
-      const dt = new Date(isoStr);
-      if (!Number.isNaN(dt.getTime())) return toYMD(dt);
-    }
+    if (/Z$/i.test(isoStr)) { const dt = new Date(isoStr); if (!Number.isNaN(dt.getTime())) return toYMD(dt); }
     const m = String(isoStr).match(/^(\d{4}-\d{2}-\d{2})/);
     return m ? m[1] : toYMD(new Date());
   }
-
   function formatWeekday(dateStr) {
-    const d = parseYMD(dateStr);
-    const today = new Date();
-    const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    const d = parseYMD(dateStr), today = new Date(), tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
     if (dateStr === toYMD(today)) return "今天";
     if (dateStr === toYMD(tomorrow)) return "明天";
     return ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][d.getDay()];
   }
-
-  function formatMD(dateStr) {
-    const [, m, d] = dateStr.split("-");
-    return `${Number(m)}/${Number(d)}`;
-  }
-
+  function formatMD(dateStr) { const [, m, d] = dateStr.split("-"); return `${Number(m)}/${Number(d)}`; }
   function formatFullDate(dateStr) {
     const d = parseYMD(dateStr);
-    const wk = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"][d.getDay()];
-    return `${d.getMonth() + 1}月${d.getDate()}日 ${wk}`;
+    return `${d.getMonth() + 1}月${d.getDate()}日 ${["星期日","星期一","星期二","星期三","星期四","星期五","星期六"][d.getDay()]}`;
   }
-
   function formatTimeText(isoStr) {
     if (!isoStr) return "刚刚";
     const d = new Date(isoStr);
     if (Number.isNaN(d.getTime())) return isoStr;
     return `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   }
-
   function round1(val) { const n = Number(val); return Number.isFinite(n) ? (Math.round(n * 10) / 10).toFixed(1) : "--"; }
   function round0(val) { const n = Number(val); return Number.isFinite(n) ? String(Math.round(n)) : "--"; }
   function toPercent(val) { const n = Number(val); if (!Number.isFinite(n)) return "--"; return n <= 1 ? String(Math.round(n * 100)) : String(Math.round(n)); }
@@ -1054,7 +1149,17 @@
     return { label: "极强", color: "#ef4444" };
   }
 
-  /* -------------------- Cache Helpers (10 min) -------------------- */
+  function aqiColorByVal(aqi) {
+    const n = Number(aqi) || 0;
+    if (n <= 50) return "#10b981";
+    if (n <= 100) return "#eab308";
+    if (n <= 150) return "#f97316";
+    if (n <= 200) return "#ef4444";
+    if (n <= 300) return "#9333ea";
+    return "#7f1d1d";
+  }
+
+  /* -------------------- 10-Min Cache -------------------- */
   function readWeatherCache(cacheKey) {
     const now = Date.now();
     const mem = memCache.get(cacheKey);
@@ -1062,14 +1167,10 @@
     try {
       const store = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "{}");
       const item = store[cacheKey];
-      if (item && now - item.ts < CACHE_TTL_MS) {
-        memCache.set(cacheKey, item);
-        return item.data;
-      }
+      if (item && now - item.ts < CACHE_TTL_MS) { memCache.set(cacheKey, item); return item.data; }
     } catch {}
     return null;
   }
-
   function writeWeatherCache(cacheKey, data) {
     const entry = { ts: Date.now(), data };
     memCache.set(cacheKey, entry);
@@ -1090,13 +1191,9 @@
     try {
       const arr = JSON.parse(localStorage.getItem(FAVS_KEY) || "null");
       state.favs = Array.isArray(arr) && arr.length ? arr : [...DEFAULT_FAVS];
-    } catch {
-      state.favs = [...DEFAULT_FAVS];
-    }
+    } catch { state.favs = [...DEFAULT_FAVS]; }
   }
-  function saveFavs() {
-    localStorage.setItem(FAVS_KEY, JSON.stringify(state.favs));
-  }
+  function saveFavs() { localStorage.setItem(FAVS_KEY, JSON.stringify(state.favs)); }
   function isCurrentFav() {
     return state.favs.some((f) => Math.abs(Number(f.lat) - Number(state.currentLat)) < 0.05 && Math.abs(Number(f.lon) - Number(state.currentLon)) < 0.05);
   }
@@ -1104,16 +1201,12 @@
     const bar = $("favBar");
     const chips = state.favs.map((f, idx) => {
       const isAct = state.currentLat && Math.abs(Number(f.lat) - Number(state.currentLat)) < 0.05 && Math.abs(Number(f.lon) - Number(state.currentLon)) < 0.05;
-      return `<div class="fav-chip ${isAct ? "active" : ""}" data-idx="${idx}">
-        <span>${esc(f.name)}</span>
-        <span class="fav-remove" data-rm="${idx}" title="移除">×</span>
-      </div>`;
+      return `<div class="fav-chip ${isAct ? "active" : ""}" data-idx="${idx}"><span>${esc(f.name)}</span><span class="fav-remove" data-rm="${idx}" title="移除">×</span></div>`;
     }).join("");
     bar.innerHTML = `<span class="fav-label">常用城市</span>${chips}`;
     const starBtn = $("btnStarCity");
-    if (state.sourceType === "file" || !state.currentLat) {
-      starBtn.classList.add("hidden");
-    } else {
+    if (state.sourceType === "file" || !state.currentLat) { starBtn.classList.add("hidden"); }
+    else {
       starBtn.classList.remove("hidden");
       const starred = isCurrentFav();
       starBtn.classList.toggle("starred", starred);
@@ -1121,7 +1214,7 @@
     }
   }
 
-  /* -------------------- Weather v1 Adapters -------------------- */
+  /* -------------------- Weather v1 / AQI / Alert Adapters -------------------- */
   function adaptV1Current(cur) {
     if (!cur) return null;
     return {
@@ -1135,7 +1228,6 @@
       vis: toKm(cur.visibility), cloud: toPercent(cur.cloudCover), uvIndex: cur.uvIndex ?? null,
     };
   }
-
   function adaptV1Hourly(hours) {
     if (!Array.isArray(hours)) return [];
     return hours.map((h) => ({
@@ -1147,13 +1239,11 @@
       humidity: toPercent(h.humidity), precip: round1(h.precipitation?.amount?.value ?? 0),
     }));
   }
-
   function adaptV1Daily(days) {
     if (!Array.isArray(days)) return [];
     return days.map((d) => {
       const dt = d.daytime || {}, nt = d.nighttime || {}, astro = d.astro || {};
-      const dayP = Number(dt.precipitation?.amount?.value) || 0;
-      const nightP = Number(nt.precipitation?.amount?.value) || 0;
+      const dayP = Number(dt.precipitation?.amount?.value) || 0, nightP = Number(nt.precipitation?.amount?.value) || 0;
       const probMax = Math.max(Number(dt.precipitation?.probability) || 0, Number(nt.precipitation?.probability) || 0);
       const hum = dt.humidity != null ? dt.humidity : nt.humidity;
       const cloud = dt.cloudCover != null ? dt.cloudCover : nt.cloudCover;
@@ -1176,6 +1266,10 @@
       };
     });
   }
+  function adaptV1Alerts(payload) {
+    if (!payload || payload.metadata?.zeroResult || !Array.isArray(payload.alerts)) return [];
+    return payload.alerts.filter((a) => a.messageType?.code !== "cancel");
+  }
 
   /* -------------------- Inline SVG Weather Icons -------------------- */
   function getWeatherType(text = "", code = "") {
@@ -1188,7 +1282,6 @@
     if (/多云|少云|cloud/i.test(t) || /^(101|102|103|151|152|153)$/.test(c)) return "partly";
     return "clear";
   }
-
   function weatherSVG(text, size = 28, isNight = false, code = "") {
     const type = getWeatherType(text, code), s = size;
     if (type === "clear") {
@@ -1202,58 +1295,20 @@
       return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none">
         <defs><radialGradient id="sG${s}" cx="45%" cy="35%" r="60%"><stop stop-color="#fff3a8"/><stop offset="0.6" stop-color="#ffc93c"/><stop offset="1" stop-color="#ff9914"/></radialGradient></defs>
         <g stroke="#ffd166" stroke-width="3.6" stroke-linecap="round">
-          <line x1="32" y1="7" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="57"/>
-          <line x1="7" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="57" y2="32"/>
-          <line x1="14.3" y1="14.3" x2="18.6" y2="18.6"/><line x1="45.4" y1="45.4" x2="49.7" y2="49.7"/>
-          <line x1="49.7" y1="14.3" x2="45.4" y2="18.6"/><line x1="18.6" y1="45.4" x2="14.3" y2="49.7"/>
-        </g>
-        <circle cx="32" cy="32" r="14" fill="url(#sG${s})"/>
+          <line x1="32" y1="7" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="57"/><line x1="7" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="57" y2="32"/>
+          <line x1="14.3" y1="14.3" x2="18.6" y2="18.6"/><line x1="45.4" y1="45.4" x2="49.7" y2="49.7"/><line x1="49.7" y1="14.3" x2="45.4" y2="18.6"/><line x1="18.6" y1="45.4" x2="14.3" y2="49.7"/>
+        </g><circle cx="32" cy="32" r="14" fill="url(#sG${s})"/>
       </svg>`;
     }
     if (type === "partly") {
-      const orb = isNight
-        ? `<path d="M45 27a9.5 9.5 0 0 1-10-12 11 11 0 1 0 12 12c-.6 0-1.3.1-2 0Z" fill="#ffd970"/>`
-        : `<circle cx="40" cy="24" r="11" fill="#ffc93c"/><circle cx="38" cy="22" r="10" fill="#ffe17d" opacity="0.5"/>`;
-      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none">${orb}
-        <path d="M20 48h25a10 10 0 0 0 1.2-19.93A13.5 13.5 0 0 0 20.4 25a11.5 11.5 0 0 0-.4 23Z" fill="#edf4fc"/>
-        <path d="M20 48h25a10 10 0 0 0 1.2-19.93 13 13 0 0 0-3-.2c.4 1.2.6 2.5.6 3.8a11 11 0 0 1-11 11H15.5c1.2 3.1 2.5 5.3 4.5 5.3Z" fill="#d3e3f5" opacity="0.5"/>
-      </svg>`;
+      const orb = isNight ? `<path d="M45 27a9.5 9.5 0 0 1-10-12 11 11 0 1 0 12 12c-.6 0-1.3.1-2 0Z" fill="#ffd970"/>` : `<circle cx="40" cy="24" r="11" fill="#ffc93c"/><circle cx="38" cy="22" r="10" fill="#ffe17d" opacity="0.5"/>`;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none">${orb}<path d="M20 48h25a10 10 0 0 0 1.2-19.93A13.5 13.5 0 0 0 20.4 25a11.5 11.5 0 0 0-.4 23Z" fill="#edf4fc"/><path d="M20 48h25a10 10 0 0 0 1.2-19.93 13 13 0 0 0-3-.2c.4 1.2.6 2.5.6 3.8a11 11 0 0 1-11 11H15.5c1.2 3.1 2.5 5.3 4.5 5.3Z" fill="#d3e3f5" opacity="0.5"/></svg>`;
     }
-    if (type === "overcast") {
-      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none">
-        <path d="M26 39h22a8.5 8.5 0 0 0 1-16.94 11 11 0 0 0-21.1-2.5A9.7 9.7 0 0 0 26 39Z" fill="#b4c6dc"/>
-        <path d="M18 49h27a9.5 9.5 0 0 0 1.1-18.93A13 13 0 0 0 21.2 27.3 10.9 10.9 0 0 0 18 49Z" fill="#e5edf7"/>
-      </svg>`;
-    }
-    if (type === "rain") {
-      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none">
-        <path d="M18 39h27a9.5 9.5 0 0 0 1.1-18.93A13 13 0 0 0 21.2 17.3 10.9 10.9 0 0 0 18 39Z" fill="#d8e4f2"/>
-        <g stroke="#5bb4ff" stroke-width="3.2" stroke-linecap="round">
-          <line x1="23" y1="44" x2="19.5" y2="53"/><line x1="33" y1="44" x2="29.5" y2="55"/><line x1="43" y1="44" x2="39.5" y2="52"/>
-        </g>
-      </svg>`;
-    }
-    if (type === "thunder") {
-      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none">
-        <path d="M18 37h27a9.5 9.5 0 0 0 1.1-18.93A13 13 0 0 0 21.2 15.3 10.9 10.9 0 0 0 18 37Z" fill="#bacae0"/>
-        <polygon points="34,34 25,47 32,47 29,58 41,43 34,43" fill="#ffd166"/>
-        <line x1="20" y1="43" x2="17" y2="51" stroke="#5bb4ff" stroke-width="3" stroke-linecap="round"/>
-        <line x1="45" y1="43" x2="42" y2="51" stroke="#5bb4ff" stroke-width="3" stroke-linecap="round"/>
-      </svg>`;
-    }
-    if (type === "snow") {
-      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none">
-        <path d="M18 38h27a9.5 9.5 0 0 0 1.1-18.93A13 13 0 0 0 21.2 16.3 10.9 10.9 0 0 0 18 38Z" fill="#e6effa"/>
-        <circle cx="22" cy="46" r="2.7" fill="#bfe3ff"/><circle cx="32" cy="52" r="2.7" fill="#e4f3ff"/>
-        <circle cx="42" cy="46" r="2.7" fill="#bfe3ff"/><circle cx="27" cy="56" r="2" fill="#e4f3ff"/><circle cx="38" cy="56" r="2" fill="#bfe3ff"/>
-      </svg>`;
-    }
-    return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none">
-      <path d="M20 34h24a8 8 0 0 0 .9-15.95A11 11 0 0 0 23.6 15.8 9.2 9.2 0 0 0 20 34Z" fill="#cfdbe9"/>
-      <g stroke="#d5e2f0" stroke-width="3.2" stroke-linecap="round" opacity="0.88">
-        <line x1="15" y1="42" x2="49" y2="42"/><line x1="19" y1="49" x2="45" y2="49"/><line x1="23" y1="56" x2="41" y2="56"/>
-      </g>
-    </svg>`;
+    if (type === "overcast") return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><path d="M26 39h22a8.5 8.5 0 0 0 1-16.94 11 11 0 0 0-21.1-2.5A9.7 9.7 0 0 0 26 39Z" fill="#b4c6dc"/><path d="M18 49h27a9.5 9.5 0 0 0 1.1-18.93A13 13 0 0 0 21.2 27.3 10.9 10.9 0 0 0 18 49Z" fill="#e5edf7"/></svg>`;
+    if (type === "rain") return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><path d="M18 39h27a9.5 9.5 0 0 0 1.1-18.93A13 13 0 0 0 21.2 17.3 10.9 10.9 0 0 0 18 39Z" fill="#d8e4f2"/><g stroke="#5bb4ff" stroke-width="3.2" stroke-linecap="round"><line x1="23" y1="44" x2="19.5" y2="53"/><line x1="33" y1="44" x2="29.5" y2="55"/><line x1="43" y1="44" x2="39.5" y2="52"/></g></svg>`;
+    if (type === "thunder") return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><path d="M18 37h27a9.5 9.5 0 0 0 1.1-18.93A13 13 0 0 0 21.2 15.3 10.9 10.9 0 0 0 18 37Z" fill="#bacae0"/><polygon points="34,34 25,47 32,47 29,58 41,43 34,43" fill="#ffd166"/><line x1="20" y1="43" x2="17" y2="51" stroke="#5bb4ff" stroke-width="3" stroke-linecap="round"/><line x1="45" y1="43" x2="42" y2="51" stroke="#5bb4ff" stroke-width="3" stroke-linecap="round"/></svg>`;
+    if (type === "snow") return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><path d="M18 38h27a9.5 9.5 0 0 0 1.1-18.93A13 13 0 0 0 21.2 16.3 10.9 10.9 0 0 0 18 38Z" fill="#e6effa"/><circle cx="22" cy="46" r="2.7" fill="#bfe3ff"/><circle cx="32" cy="52" r="2.7" fill="#e4f3ff"/><circle cx="42" cy="46" r="2.7" fill="#bfe3ff"/><circle cx="27" cy="56" r="2" fill="#e4f3ff"/><circle cx="38" cy="56" r="2" fill="#bfe3ff"/></svg>`;
+    return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><path d="M20 34h24a8 8 0 0 0 .9-15.95A11 11 0 0 0 23.6 15.8 9.2 9.2 0 0 0 20 34Z" fill="#cfdbe9"/><g stroke="#d5e2f0" stroke-width="3.2" stroke-linecap="round" opacity="0.88"><line x1="15" y1="42" x2="49" y2="42"/><line x1="19" y1="49" x2="45" y2="49"/><line x1="23" y1="56" x2="41" y2="56"/></g></svg>`;
   }
 
   /* -------------------- Demo Data -------------------- */
@@ -1273,8 +1328,7 @@
     const daily = [];
     for (let i = 0; i < 30; i++) {
       const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
-      const base = pattern[i % pattern.length];
-      const wave = Math.round(Math.sin(i * 0.37) * 2.5 + (i > 18 ? 1.5 : 0));
+      const base = pattern[i % pattern.length], wave = Math.round(Math.sin(i * 0.37) * 2.5 + (i > 18 ? 1.5 : 0));
       let dText = base.d, nText = base.n, precip = base.p, pop = base.pop;
       if (i === 11) { dText = "小雪"; nText = "阵雪"; precip = 2.6; pop = 75; }
       else if (i === 20) { dText = "小雪"; nText = "多云"; precip = 1.2; pop = 55; }
@@ -1287,11 +1341,9 @@
         moonrise: `${String((18 + i) % 24).padStart(2, "0")}:24`,
         moonset: `${String((7 + i) % 24).padStart(2, "0")}:42`,
         moonPhase: moonPhases[Math.floor((i / 3.7) % moonPhases.length)],
-        tempMax: String(tMax), tempMin: String(tMin),
-        textDay: dText, textNight: nText, iconDay: "", iconNight: "",
+        tempMax: String(tMax), tempMin: String(tMin), textDay: dText, textNight: nText, iconDay: "", iconNight: "",
         windDirDay: windDirs[i % windDirs.length], windScaleDay: base.w,
-        windSpeedDay: String(precip > 0 ? 18 : 11 + (i % 6)),
-        windGustDay: String(precip > 0 ? 28 : 19 + (i % 5)),
+        windSpeedDay: String(precip > 0 ? 18 : 11 + (i % 6)), windGustDay: String(precip > 0 ? 28 : 19 + (i % 5)),
         windDirNight: windDirs[(i + 2) % windDirs.length], windScaleNight: "1-2",
         humidity: String(Math.min(86, Math.max(32, base.h + (precip > 0 ? 12 : (i % 9) - 4)))),
         precip: precip.toFixed(1), pop: String(pop),
@@ -1301,20 +1353,16 @@
       });
     }
     const hourly = [];
-    const nowHour = start.getHours();
-    const todayMax = Number(daily[0].tempMax), todayMin = Number(daily[0].tempMin);
+    const nowHour = start.getHours(), todayMax = Number(daily[0].tempMax), todayMin = Number(daily[0].tempMin);
     for (let h = 0; h < 24; h++) {
       const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate(), nowHour + h);
-      const hr = dt.getHours();
-      const diurnal = Math.sin(((hr - 7) / 24) * Math.PI * 2);
-      const temp = Math.round((todayMax + todayMin) / 2 + ((todayMax - todayMin) / 2) * diurnal);
+      const hr = dt.getHours(), diurnal = Math.sin(((hr - 7) / 24) * Math.PI * 2);
       hourly.push({
-        fxTime: dt.toISOString(), temp: String(temp),
-        text: h > 18 ? "多云" : "晴", icon: "", pop: h >= 20 ? "15" : "0",
-        windDir: "西北风", windScale: hr >= 11 && hr <= 17 ? "2级" : "1级",
-        humidity: "46", precip: "0.0",
+        fxTime: dt.toISOString(), temp: String(Math.round((todayMax + todayMin) / 2 + ((todayMax - todayMin) / 2) * diurnal)),
+        text: h > 18 ? "多云" : "晴", icon: "", pop: h >= 20 ? "15" : "0", windDir: "西北风", windScale: hr >= 11 && hr <= 17 ? "2级" : "1级",
       });
     }
+
     return {
       sourceType: "demo", cityName: "陇西", currentLat: "35.01", currentLon: "104.64",
       isGpsCurrent: false, locationMeta: "35.01, 104.64", updateTime: new Date().toISOString(),
@@ -1324,6 +1372,36 @@
         humidity: "46", precip: "0.0", pressure: "1025", vis: "25", cloud: "10", uvIndex: "3",
       },
       hourly, daily,
+      airQuality: {
+        indexes: [{
+          code: "cn-mee", name: "AQI (中国标准)", aqi: 42, aqiDisplay: "42", level: "1", category: "优",
+          color: { red: 16, green: 185, blue: 129, alpha: 1 },
+          primaryPollutant: { code: "pm2p5", name: "PM2.5" },
+          health: {
+            effect: "空气质量令人满意，基本无空气污染。",
+            advice: { generalPopulation: "各类人群可正常开展户外活动，开窗通风良好。", sensitivePopulation: "敏感人群无需特别防护，安心出行。" },
+          },
+        }],
+        pollutants: [
+          { code: "pm2p5", name: "PM2.5", concentration: { value: 18, unit: "μg/m³" } },
+          { code: "pm10", name: "PM10", concentration: { value: 36, unit: "μg/m³" } },
+          { code: "o3", name: "O₃", concentration: { value: 64, unit: "μg/m³" } },
+          { code: "no2", name: "NO₂", concentration: { value: 21, unit: "μg/m³" } },
+          { code: "so2", name: "SO₂", concentration: { value: 9, unit: "μg/m³" } },
+          { code: "co", name: "CO", concentration: { value: 0.5, unit: "mg/m³" } },
+        ],
+        stations: [{ name: "演示监测站" }],
+      },
+      alerts: [{
+        id: "demo-alert-1", senderName: "演示预警（连接真实 API 后自动替换）",
+        issuedTime: new Date().toISOString(),
+        effectiveTime: new Date().toISOString(),
+        expireTime: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
+        severity: "moderate", color: { code: "blue" },
+        headline: "寒潮蓝色预警信号（演示样式）",
+        description: "预计未来 48 小时内最低气温将下降 6℃～8℃，早晚气温低至 -11℃ 以下，请注意防寒保暖及道路结冰。",
+        instruction: "1. 政府及有关部门做好防寒准备工作；\n2. 注意添衣保暖，老人儿童及体弱人群减少长时间户外停留；\n3. 做好供暖管道与农业设施防冻措施。",
+      }],
     };
   }
 
@@ -1347,10 +1425,158 @@
   function renderHeader() {
     const badge = $("sourceBadge");
     badge.classList.remove("live", "file");
-    if (state.sourceType === "live") { badge.classList.add("live"); $("sourceText").textContent = "实时 API v1"; }
-    else if (state.sourceType === "file") { badge.classList.add("file"); $("sourceText").textContent = "本地 JSON"; }
-    else { $("sourceText").textContent = "演示数据"; }
+    if (state.sourceType === "live") {
+      badge.classList.add("live");
+      $("sourceText").textContent = state.proxyMode ? "CF 安全代理" : "实时 API v1";
+    } else if (state.sourceType === "file") {
+      badge.classList.add("file");
+      $("sourceText").textContent = "本地 JSON";
+    } else {
+      $("sourceText").textContent = state.proxyUnconfigured ? "代理未配置" : "演示数据";
+    }
     $("updateTimeText").textContent = `更新于 ${formatTimeText(state.updateTime)}`;
+  }
+
+  function renderAlertBanner() {
+    const wrap = $("alertBannerWrap");
+    const sig = `${state.currentLat},${state.currentLon}|` + state.alerts.map((a) => a.id || a.headline).join("|");
+    if (!state.alerts.length || (state.dismissedAlertsSig && state.dismissedAlertsSig === sig)) {
+      wrap.innerHTML = "";
+      return;
+    }
+    const top = state.alerts[0];
+    const colorCode = String(top.color?.code || "").toLowerCase();
+    const theme = ALERT_COLOR_THEME[colorCode] || ALERT_COLOR_THEME[top.severity === "extreme" ? "red" : top.severity === "severe" ? "orange" : top.severity === "moderate" ? "yellow" : "blue"];
+    const sevLabel = ALERT_SEVERITY_CN[top.severity] || `${theme.label}预警`;
+    const extraCount = state.alerts.length > 1 ? ` · 共 ${state.alerts.length} 条` : "";
+
+    wrap.innerHTML = `
+      <div class="alert-banner" id="alertBanner" style="--alert-accent:${theme.accent};--alert-bg:${theme.bg};--alert-border:${theme.border};" role="alert">
+        <div class="alert-left">
+          <div class="alert-icon-wrap" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div class="alert-text-wrap">
+            <div class="alert-headline-row">
+              <span class="alert-badge">${esc(sevLabel)}${esc(extraCount)}</span>
+              <span class="alert-headline">${esc(top.headline || "气象预警通知")}</span>
+            </div>
+            <div class="alert-sub">${esc(top.description || top.senderName || "点击查看详情与防御指南")}</div>
+          </div>
+        </div>
+        <div class="alert-right">
+          <span class="alert-more-btn">查看详情</span>
+          <button class="alert-close" id="btnDismissAlert" title="暂时收起" aria-label="收起预警">✕</button>
+        </div>
+      </div>
+    `;
+
+    $("alertBanner").addEventListener("click", (e) => {
+      if (e.target.closest("#btnDismissAlert")) {
+        e.stopPropagation();
+        state.dismissedAlertsSig = sig;
+        renderAlertBanner();
+        return;
+      }
+      openAlertModal();
+    });
+  }
+
+  function openAlertModal() {
+    const body = $("alertModalBody");
+    body.innerHTML = state.alerts.map((a) => {
+      const cc = String(a.color?.code || "").toLowerCase();
+      const th = ALERT_COLOR_THEME[cc] || ALERT_COLOR_THEME.orange;
+      const sev = ALERT_SEVERITY_CN[a.severity] || "气象预警";
+      const timeMeta = [
+        a.senderName ? `发布机构：${a.senderName}` : "",
+        a.effectiveTime ? `生效：${formatTimeText(a.effectiveTime)}` : "",
+        a.expireTime ? `预计解除：${formatTimeText(a.expireTime)}` : "",
+      ].filter(Boolean).join(" · ");
+      return `
+        <div class="alert-detail-card" style="--a-border:${th.border};--a-bg:${th.bg};">
+          <div class="alert-detail-head">
+            <span class="alert-badge" style="background:${th.accent};">${esc(sev)}</span>
+            <div class="alert-detail-title">${esc(a.headline || a.eventType?.name || "天气预警")}</div>
+          </div>
+          ${timeMeta ? `<div class="alert-detail-meta">${esc(timeMeta)}</div>` : ""}
+          ${a.description ? `<div class="alert-detail-desc">${esc(a.description)}</div>` : ""}
+          ${a.instruction ? `<div class="alert-detail-guide"><strong>防御指南：</strong>\n${esc(a.instruction)}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+    $("alertModal").classList.add("open");
+  }
+
+  function renderAirQuality() {
+    const sec = $("aqiSection");
+    const aq = state.airQuality;
+    if (!aq || !Array.isArray(aq.indexes) || !aq.indexes.length) {
+      sec.classList.add("hidden");
+      return;
+    }
+    sec.classList.remove("hidden");
+
+    const idx = aq.indexes.find((i) => i.code && i.code !== "qaqi") || aq.indexes[0];
+    const aqiVal = Number(idx.aqi) || 0;
+    const colObj = idx.color;
+    const color = colObj && colObj.red != null && Number.isFinite(Number(colObj.red))
+      ? `rgb(${Number(colObj.red)}, ${Number(colObj.green)}, ${Number(colObj.blue)})`
+      : aqiColorByVal(aqiVal);
+
+    const maxScale = idx.code === "qaqi" ? 100 : 300;
+    const pct = Math.max(0.03, Math.min(1, idx.code === "qaqi" ? (1 - aqiVal / 100) : (aqiVal / maxScale)));
+    const dashOffset = (100 * (1 - pct)).toFixed(1);
+
+    const stationText = aq.stations?.[0]?.name ? `监测站：${aq.stations[0].name}` : "";
+    $("aqiMeta").textContent = [idx.name || "空气质量指数", stationText].filter(Boolean).join(" · ");
+
+    const polMap = new Map();
+    (aq.pollutants || []).forEach((p) => polMap.set(String(p.code).toLowerCase(), p));
+    const order = ["pm2p5", "pm10", "o3", "no2", "so2", "co"];
+    const tilesHtml = order.map((code) => {
+      const p = polMap.get(code), meta = POLLUTANT_META[code];
+      const val = p?.concentration?.value, unit = p?.concentration?.unit || "μg/m³";
+      const valStr = Number.isFinite(Number(val)) ? (code === "co" ? Number(val).toFixed(1) : Math.round(Number(val))) : "--";
+      const ratio = Number.isFinite(Number(val)) ? Math.min(100, Math.max(4, (Number(val) / meta.max) * 100)) : 0;
+      const barCol = ratio < 35 ? "#10b981" : ratio < 65 ? "#eab308" : ratio < 85 ? "#f97316" : "#ef4444";
+      return `<div class="pol-tile">
+        <div class="pol-top"><span class="pol-name">${esc(meta.label)}</span><span class="pol-unit">${esc(unit)}</span></div>
+        <div class="pol-val">${esc(valStr)}</div>
+        <div class="pol-bar-track"><div class="pol-bar-fill" style="width:${ratio.toFixed(0)}%;background:${barCol};"></div></div>
+      </div>`;
+    }).join("");
+
+    const primaryName = idx.primaryPollutant?.name || idx.primaryPollutant?.code || "";
+    const genAdv = idx.health?.advice?.generalPopulation || idx.health?.effect || "当前空气质量数据已更新。";
+    const senAdv = idx.health?.advice?.sensitivePopulation || "";
+
+    $("aqiContent").innerHTML = `
+      <div class="aqi-gauge-wrap">
+        <div class="aqi-svg-box">
+          <svg viewBox="0 0 152 116">
+            <path pathLength="100" d="M 27 98 A 56 56 0 1 1 125 98" fill="none" stroke="rgba(160,190,230,0.22)" stroke-width="11" stroke-linecap="round"/>
+            <path pathLength="100" d="M 27 98 A 56 56 0 1 1 125 98" fill="none" stroke="${esc(color)}" stroke-width="11" stroke-linecap="round"
+                  stroke-dasharray="100" stroke-dashoffset="${dashOffset}" style="transition:stroke-dashoffset 0.6s ease;"/>
+          </svg>
+          <div class="aqi-center">
+            <div class="aqi-num">${esc(idx.aqiDisplay ?? idx.aqi ?? "--")}</div>
+            <div class="aqi-cat" style="background:${esc(color)};">${esc(idx.category || "--")}</div>
+          </div>
+        </div>
+        <div class="aqi-primary-tag">${primaryName ? `首要污染物：<strong>${esc(primaryName)}</strong>` : "无明显首要污染物"}</div>
+      </div>
+
+      <div class="pollutant-grid">${tilesHtml}</div>
+
+      <div class="aqi-advice-wrap">
+        ${idx.health?.effect ? `<div class="aqi-advice-item"><strong>健康影响：</strong>${esc(idx.health.effect)}</div>` : ""}
+        <div class="aqi-advice-item"><strong>一般人群：</strong>${esc(genAdv)}</div>
+        ${senAdv ? `<div class="aqi-advice-item"><strong>敏感人群：</strong>${esc(senAdv)}</div>` : ""}
+      </div>
+    `;
   }
 
   function renderHero() {
@@ -1363,7 +1589,6 @@
     $("cityName").textContent = state.cityName || "未知城市";
     $("cityMeta").textContent = `${state.isGpsCurrent ? "📍 GPS · " : ""}${state.locationMeta || "自定义 JSON"}`;
     $("todaySubtitle").textContent = `${formatFullDate(today.fxDate)} · ${now ? "当前实况" : "今日预报概览"}`;
-
     const displayTemp = now ? now.temp : Math.round((Number(today.tempMax) + Number(today.tempMin)) / 2);
     const displayText = now ? now.text : today.textDay;
     const displayCode = now ? now.icon : today.iconDay;
@@ -1406,8 +1631,7 @@
       <div class="insight-stat"><div class="insight-label">降水天数</div><div class="insight-val rain">${rainDays} 天</div><div class="insight-sub">累计约 ${totalPrecip.toFixed(1)} mm</div></div>
       <div class="insight-stat"><div class="insight-label">日均温差</div><div class="insight-val">${avgMin}℃ ~ ${avgMax}℃</div><div class="insight-sub">平均昼夜温差 ${(avgMax - avgMin).toFixed(1)}℃</div></div>
     `;
-    const today = state.daily[0];
-    const tmin = Number(today.tempMin), tmax = Number(today.tempMax), parts = [];
+    const today = state.daily[0], tmin = Number(today.tempMin), tmax = Number(today.tempMax), parts = [];
     if (tmin <= -5) parts.push("早晚严寒，建议穿羽绒服、保暖内衣并注意耳手防冻。");
     else if (tmin <= 5) parts.push("早晚偏冷，建议搭配厚外套或轻薄羽绒，注意保暖。");
     else if (tmax >= 28) parts.push("白天气温较高，注意防晒补水，建议穿透气衣物。");
@@ -1448,15 +1672,11 @@
 
     $("dailyListView").innerHTML = list.map((d) => {
       const tmin = Number(d.tempMin), tmax = Number(d.tempMax);
-      const leftPct = ((tmin - globalMin) / span) * 100;
-      const widthPct = Math.max(6, ((tmax - tmin) / span) * 100);
+      const leftPct = ((tmin - globalMin) / span) * 100, widthPct = Math.max(6, ((tmax - tmin) / span) * 100);
       const p = Number(d.precip) || 0, pop = Number(d.pop) || 0;
       const precipLabel = p > 0 ? `💧${p.toFixed(1)}` : pop >= 20 ? `${pop}%` : "--";
       return `<div class="daily-row ${d.fxDate === state.selectedDate ? "active" : ""}" data-date="${esc(d.fxDate)}">
-        <div class="day-name">
-          <span class="day-name-main">${esc(formatWeekday(d.fxDate))}</span>
-          <span class="day-name-sub">${esc(formatMD(d.fxDate))} · ${esc(d.textDay)}</span>
-        </div>
+        <div class="day-name"><span class="day-name-main">${esc(formatWeekday(d.fxDate))}</span><span class="day-name-sub">${esc(formatMD(d.fxDate))} · ${esc(d.textDay)}</span></div>
         <div class="day-icon-cell">${weatherSVG(d.textDay, 26, false, d.iconDay)}</div>
         <div class="day-precip ${p > 0 || pop >= 20 ? "" : "none"}">${esc(precipLabel)}</div>
         <div class="day-min">${esc(d.tempMin)}°</div>
@@ -1465,8 +1685,7 @@
       </div>`;
     }).join("");
 
-    const firstDate = parseYMD(list[0].fxDate);
-    const startOffset = (firstDate.getDay() + 6) % 7;
+    const firstDate = parseYMD(list[0].fxDate), startOffset = (firstDate.getDay() + 6) % 7;
     const cells = [];
     for (let i = 0; i < startOffset; i++) cells.push(`<div class="cal-cell empty"></div>`);
     list.forEach((d) => {
@@ -1486,34 +1705,22 @@
   function renderDetailPanel() {
     const d = state.daily.find((item) => item.fxDate === state.selectedDate) || state.daily[0];
     if (!d) return;
-    const uvNum = Number(d.uvIndex) || 0, uvInfo = getUVLevel(uvNum);
-    const uvPct = Math.min(100, Math.max(4, (uvNum / 11) * 100));
+    const uvNum = Number(d.uvIndex) || 0, uvInfo = getUVLevel(uvNum), uvPct = Math.min(100, Math.max(4, (uvNum / 11) * 100));
     let sunProgress = 0.5;
     if (d.fxDate === toYMD(new Date()) && /^\d{2}:\d{2}$/.test(d.sunrise) && /^\d{2}:\d{2}$/.test(d.sunset)) {
-      const srMin = parseHHMMToMinutes(d.sunrise);
-      const ssMin = parseHHMMToMinutes(d.sunset);
+      const srMin = parseHHMMToMinutes(d.sunrise), ssMin = parseHHMMToMinutes(d.sunset);
       const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
       if (srMin != null && ssMin != null && ssMin > srMin) sunProgress = Math.max(0, Math.min(1, (nowMin - srMin) / (ssMin - srMin)));
     }
     const arcX = 24 + sunProgress * 192, arcY = 74 - Math.sin(sunProgress * Math.PI) * 52;
-
     $("detailPanel").innerHTML = `
       <div class="detail-hero">
-        <div>
-          <div class="detail-date">${esc(formatFullDate(d.fxDate))}</div>
-          <div class="detail-cond">白天 ${esc(d.textDay)} · 夜间 ${esc(d.textNight || d.textDay)}</div>
-        </div>
+        <div><div class="detail-date">${esc(formatFullDate(d.fxDate))}</div><div class="detail-cond">白天 ${esc(d.textDay)} · 夜间 ${esc(d.textNight || d.textDay)}</div></div>
         <div class="detail-temp-box"><div class="detail-temp-main">${esc(d.tempMax)}° <span>/ ${esc(d.tempMin)}°</span></div></div>
       </div>
       <div class="day-night-split">
-        <div class="dn-box">
-          ${weatherSVG(d.textDay, 34, false, d.iconDay)}
-          <div><div class="dn-label">白天</div><div class="dn-text">${esc(d.textDay)}</div><div class="dn-wind">${esc(formatWindText(d.windDirDay, d.windScaleDay))}</div></div>
-        </div>
-        <div class="dn-box">
-          ${weatherSVG(d.textNight || d.textDay, 34, true, d.iconNight || d.iconDay)}
-          <div><div class="dn-label">夜间</div><div class="dn-text">${esc(d.textNight || d.textDay)}</div><div class="dn-wind">${esc(formatWindText(d.windDirNight || d.windDirDay, d.windScaleNight || d.windScaleDay))}</div></div>
-        </div>
+        <div class="dn-box">${weatherSVG(d.textDay, 34, false, d.iconDay)}<div><div class="dn-label">白天</div><div class="dn-text">${esc(d.textDay)}</div><div class="dn-wind">${esc(formatWindText(d.windDirDay, d.windScaleDay))}</div></div></div>
+        <div class="dn-box">${weatherSVG(d.textNight || d.textDay, 34, true, d.iconNight || d.iconDay)}<div><div class="dn-label">夜间</div><div class="dn-text">${esc(d.textNight || d.textDay)}</div><div class="dn-wind">${esc(formatWindText(d.windDirNight || d.windDirDay, d.windScaleNight || d.windScaleDay))}</div></div></div>
       </div>
       <div class="sun-card">
         <div class="card-title" style="font-size:12.5px;margin-bottom:4px;">日出日落 · ${esc(d.moonPhase || "月相")}</div>
@@ -1525,44 +1732,19 @@
         <div class="sun-times"><span>日出 <strong>${esc(d.sunrise || "--:--")}</strong></span><span>日落 <strong>${esc(d.sunset || "--:--")}</strong></span></div>
       </div>
       <div class="detail-metrics-grid">
-        <div class="dm-item">
-          <div class="dm-label">紫外线指数</div>
-          <div class="dm-val" style="color:${uvInfo.color};">${esc(d.uvIndex ?? "--")} · ${uvInfo.label}</div>
-          <div class="uv-bar"><span class="uv-dot" style="left:${uvPct}%;"></span></div>
-        </div>
-        <div class="dm-item">
-          <div class="dm-label">降水 / 概率</div>
-          <div class="dm-val">${esc(d.precip ?? "0.0")} mm</div>
-          <div class="dm-sub">降水概率 ${esc(d.pop ?? "0")}%</div>
-        </div>
-        <div class="dm-item">
-          <div class="dm-label">相对湿度</div>
-          <div class="dm-val">${esc(d.humidity ?? "--")}%</div>
-          <div class="dm-sub">云量 ${esc(d.cloud ?? "--")}%</div>
-        </div>
-        <div class="dm-item">
-          <div class="dm-label">白天风速 / 阵风</div>
-          <div class="dm-val">${esc(d.windSpeedDay ?? "--")} km/h</div>
-          <div class="dm-sub">阵风 ${esc(d.windGustDay ?? "--")} km/h</div>
-        </div>
-        <div class="dm-item">
-          <div class="dm-label">月出 / 月落</div>
-          <div class="dm-val" style="font-size:13.5px;">${esc(d.moonrise || "--:--")} / ${esc(d.moonset || "--:--")}</div>
-          <div class="dm-sub">${esc(d.moonPhase || "--")}</div>
-        </div>
-        <div class="dm-item">
-          <div class="dm-label">气压 / 能见度</div>
-          <div class="dm-val">${esc(d.pressure !== "--" ? `${d.pressure} hPa` : (state.now?.pressure && state.now.pressure !== "--" ? `${state.now.pressure} hPa` : "--"))}</div>
-          <div class="dm-sub">能见度 ${esc(d.vis !== "--" ? `${d.vis} km` : (state.now?.vis && state.now.vis !== "--" ? `${state.now.vis} km` : "--"))}</div>
-        </div>
+        <div class="dm-item"><div class="dm-label">紫外线指数</div><div class="dm-val" style="color:${uvInfo.color};">${esc(d.uvIndex ?? "--")} · ${uvInfo.label}</div><div class="uv-bar"><span class="uv-dot" style="left:${uvPct}%;"></span></div></div>
+        <div class="dm-item"><div class="dm-label">降水 / 概率</div><div class="dm-val">${esc(d.precip ?? "0.0")} mm</div><div class="dm-sub">降水概率 ${esc(d.pop ?? "0")}%</div></div>
+        <div class="dm-item"><div class="dm-label">相对湿度</div><div class="dm-val">${esc(d.humidity ?? "--")}%</div><div class="dm-sub">云量 ${esc(d.cloud ?? "--")}%</div></div>
+        <div class="dm-item"><div class="dm-label">白天风速 / 阵风</div><div class="dm-val">${esc(d.windSpeedDay ?? "--")} km/h</div><div class="dm-sub">阵风 ${esc(d.windGustDay ?? "--")} km/h</div></div>
+        <div class="dm-item"><div class="dm-label">月出 / 月落</div><div class="dm-val" style="font-size:13.5px;">${esc(d.moonrise || "--:--")} / ${esc(d.moonset || "--:--")}</div><div class="dm-sub">${esc(d.moonPhase || "--")}</div></div>
+        <div class="dm-item"><div class="dm-label">气压 / 能见度</div><div class="dm-val">${esc(d.pressure !== "--" ? `${d.pressure} hPa` : (state.now?.pressure && state.now.pressure !== "--" ? `${state.now.pressure} hPa` : "--"))}</div><div class="dm-sub">能见度 ${esc(d.vis !== "--" ? `${d.vis} km` : (state.now?.vis && state.now.vis !== "--" ? `${state.now.vis} km` : "--"))}</div></div>
       </div>
     `;
   }
 
   function drawTrendChart() {
     const canvas = $("trendCanvas"), rect = canvas.parentElement.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    const W = Math.max(280, rect.width), H = Math.max(180, rect.height);
+    const dpr = window.devicePixelRatio || 1, W = Math.max(280, rect.width), H = Math.max(180, rect.height);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
@@ -1574,11 +1756,9 @@
       ? { top: 20, right: 12, bottom: 26, left: 30 }
       : { top: 28, right: 20, bottom: 38, left: 42 };
     const cw = W - pad.left - pad.right, ch = H - pad.top - pad.bottom;
-    const rawMin = Math.min(...list.map((d) => Number(d.tempMin)));
-    const rawMax = Math.max(...list.map((d) => Number(d.tempMax)));
+    const rawMin = Math.min(...list.map((d) => Number(d.tempMin))), rawMax = Math.max(...list.map((d) => Number(d.tempMax)));
     const maxPrecip = Math.max(2, ...list.map((d) => Number(d.precip) || 0));
-    const yMin = Math.floor((rawMin - 2) / 2) * 2, yMax = Math.ceil((rawMax + 2) / 2) * 2;
-    const ySpan = Math.max(4, yMax - yMin);
+    const yMin = Math.floor((rawMin - 2) / 2) * 2, yMax = Math.ceil((rawMax + 2) / 2) * 2, ySpan = Math.max(4, yMax - yMin);
     const xOf = (i) => (list.length === 1 ? pad.left + cw / 2 : pad.left + (i / (list.length - 1)) * cw);
     const yOf = (t) => pad.top + ((yMax - t) / ySpan) * ch;
 
@@ -1594,12 +1774,9 @@
     }
     if (yMin < 0 && yMax > 0) {
       const y0 = yOf(0);
-      ctx.save(); ctx.setLineDash([5, 5]);
-      ctx.strokeStyle = isLight ? "rgba(29,120,224,0.45)" : "rgba(130,200,255,0.5)"; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(pad.left, y0); ctx.lineTo(W - pad.right, y0); ctx.stroke();
-      ctx.restore();
-      ctx.textAlign = "left"; ctx.fillStyle = isLight ? "rgba(29,120,224,0.8)" : "rgba(150,215,255,0.8)";
-      ctx.fillText("冰点 0℃", pad.left + 4, y0 - 7);
+      ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = isLight ? "rgba(29,120,224,0.45)" : "rgba(130,200,255,0.5)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(pad.left, y0); ctx.lineTo(W - pad.right, y0); ctx.stroke(); ctx.restore();
+      ctx.textAlign = "left"; ctx.fillStyle = isLight ? "rgba(29,120,224,0.8)" : "rgba(150,215,255,0.8)"; ctx.fillText("冰点 0℃", pad.left + 4, y0 - 7);
     }
     const barW = Math.max(4, Math.min(18, (cw / Math.max(1, list.length)) * 0.45));
     list.forEach((d, i) => {
@@ -1608,20 +1785,13 @@
       ctx.fillStyle = isLight ? "rgba(38,132,240,0.34)" : "rgba(86,180,255,0.38)";
       ctx.beginPath(); ctx.roundRect(x - barW / 2, pad.top + ch - barH, barW, barH, [3, 3, 0, 0]); ctx.fill();
     });
-
     state.chartPoints = list.map((d, i) => ({ d, x: xOf(i), yMax: yOf(Number(d.tempMax)), yMin: yOf(Number(d.tempMin)) }));
     const smooth = (pts, key) => {
       ctx.beginPath();
-      pts.forEach((p, i) => {
-        if (i === 0) ctx.moveTo(p.x, p[key]);
-        else { const prev = pts[i - 1], mx = (prev.x + p.x) / 2; ctx.bezierCurveTo(mx, prev[key], mx, p[key], p.x, p[key]); }
-      });
+      pts.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p[key]); else { const prev = pts[i - 1], mx = (prev.x + p.x) / 2; ctx.bezierCurveTo(mx, prev[key], mx, p[key], p.x, p[key]); } });
     };
     ctx.beginPath();
-    state.chartPoints.forEach((p, i) => {
-      if (i === 0) ctx.moveTo(p.x, p.yMax);
-      else { const prev = state.chartPoints[i - 1], mx = (prev.x + p.x) / 2; ctx.bezierCurveTo(mx, prev.yMax, mx, p.yMax, p.x, p.yMax); }
-    });
+    state.chartPoints.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.yMax); else { const prev = state.chartPoints[i - 1], mx = (prev.x + p.x) / 2; ctx.bezierCurveTo(mx, prev.yMax, mx, p.yMax, p.x, p.yMax); } });
     for (let i = state.chartPoints.length - 1; i >= 0; i--) {
       const p = state.chartPoints[i];
       if (i === state.chartPoints.length - 1) ctx.lineTo(p.x, p.yMin);
@@ -1633,7 +1803,6 @@
     ctx.fillStyle = grad; ctx.fill();
     smooth(state.chartPoints, "yMax"); ctx.strokeStyle = isLight ? "#eb6d1f" : "#ff9c54"; ctx.lineWidth = isMobile ? 2 : 2.6; ctx.stroke();
     smooth(state.chartPoints, "yMin"); ctx.strokeStyle = isLight ? "#1d8cf0" : "#68c2ff"; ctx.lineWidth = isMobile ? 2 : 2.6; ctx.stroke();
-
     if (list.length <= 15) {
       ctx.textAlign = "center";
       ctx.font = isMobile
@@ -1651,7 +1820,6 @@
       : "11px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif";
     ctx.fillStyle = isLight ? "#5b718c" : "rgba(220,235,255,0.68)";
     state.chartPoints.forEach((p, i) => { if (i % step === 0 || i === list.length - 1) ctx.fillText(formatMD(p.d.fxDate), p.x, pad.top + ch + (isMobile ? 8 : 12)); });
-
     if (state.hoverIndex >= 0 && state.chartPoints[state.hoverIndex]) {
       const hp = state.chartPoints[state.hoverIndex];
       ctx.strokeStyle = isLight ? "rgba(20,50,84,0.28)" : "rgba(255,255,255,0.35)"; ctx.lineWidth = 1;
@@ -1667,7 +1835,9 @@
     applyAtmosphereTheme();
     renderHeader();
     renderFavBar();
+    renderAlertBanner();
     renderHero();
+    renderAirQuality();
     renderInsights();
     renderHourly();
     renderDailyListAndCalendar();
@@ -1675,17 +1845,34 @@
     drawTrendChart();
   }
 
-  /* -------------------- API Client (Weather v1 + GeoAPI) -------------------- */
+  /* -------------------- Dual-Mode API Client (Cloudflare Proxy / Direct) -------------------- */
+  function buildApiUrl(relPath) {
+    if (state.proxyMode) return `/api/${relPath}`;
+    return `https://${normalizeHost(state.apiConfig.host)}/${relPath}`;
+  }
+  function buildApiHeaders() {
+    if (state.proxyMode) return { Accept: "application/json" };
+    return { "X-QW-Api-Key": state.apiConfig.key.trim(), Accept: "application/json" };
+  }
+  function hasValidCreds() {
+    return state.proxyMode || Boolean(normalizeHost(state.apiConfig.host) && state.apiConfig.key.trim());
+  }
+  function persistConfig() {
+    if (state.proxyMode || $("chkRemember").checked || localStorage.getItem(STORAGE_KEY)) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.apiConfig));
+    }
+  }
   function parseApiError(payload, httpStatus) {
     if (payload?.error) {
       const e = payload.error;
       return `${e.status || httpStatus} ${e.title || ""}: ${e.detail || "请求失败"}`.trim();
     }
+    const proxyTip = state.proxyMode ? "（若为代理模式，请核对 Cloudflare 后台环境变量并重新部署）" : "";
     const map = {
       "400": "请求参数错误",
-      "401": "认证失败：请检查 API_HOST 与 API_KEY",
+      "401": `认证失败：请检查 API_HOST 与 API_KEY${proxyTip}`,
       "402": "已超出 API 限额",
-      "403": "无访问权限（如免费版不支持 30 天，可切换为 7 天）",
+      "403": `无访问权限（如套餐不支持 30 天，可切换为 7 天）${proxyTip}`,
       "404": "未找到该城市或位置数据",
       "429": "请求过于频繁，请稍后重试",
     };
@@ -1693,21 +1880,9 @@
     return map[code] || `接口返回异常（${code}）`;
   }
 
-  function hasValidCreds() {
-    return Boolean(normalizeHost(state.apiConfig.host) && state.apiConfig.key.trim());
-  }
-
-  function persistConfig() {
-    if ($("chkRemember").checked || localStorage.getItem(STORAGE_KEY)) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.apiConfig));
-    }
-  }
-
   async function geoLookup(query, number = 6) {
-    const base = `https://${normalizeHost(state.apiConfig.host)}`;
-    const headers = { "X-QW-Api-Key": state.apiConfig.key.trim() };
-    const r = await fetch(`${base}/geo/v2/city/lookup?location=${encodeURIComponent(query)}&lang=zh&number=${number}`, {
-      headers, cache: "no-store",
+    const r = await fetch(buildApiUrl(`geo/v2/city/lookup?location=${encodeURIComponent(query)}&lang=zh&number=${number}`), {
+      headers: buildApiHeaders(), cache: "no-store",
     });
     const data = await r.json();
     if (!r.ok || String(data.code) !== "200" || !Array.isArray(data.location)) {
@@ -1718,60 +1893,54 @@
 
   async function fetchWeatherByCoords(lat, lon, cityLabel = "", opts = {}) {
     if (!hasValidCreds()) {
-      showToast("请先点击右上角「API 设置」填写 API_HOST 和 API_KEY", "error");
-      openModal();
-      return false;
+      showToast(state.proxyUnconfigured ? "代理端点在线但变量未生效，请点「设置」查看提示" : "请先点击「API 设置」填写 API_HOST 和 API_KEY", "error");
+      openModal(); return false;
     }
-    const latStr = Number(lat).toFixed(2);
-    const lonStr = Number(lon).toFixed(2);
-    const base = `https://${normalizeHost(state.apiConfig.host)}`;
-    const headers = { "X-QW-Api-Key": state.apiConfig.key.trim() };
+    const latStr = Number(lat).toFixed(2), lonStr = Number(lon).toFixed(2);
     const days = String(state.apiConfig.days || "30");
-    const cacheKey = `${base}|${latStr},${lonStr}|${days}`;
+    const scope = state.proxyMode ? "proxy" : normalizeHost(state.apiConfig.host);
+    const cacheKey = `${scope}|${latStr},${lonStr}|${days}`;
 
     if (!opts.force) {
       const cached = readWeatherCache(cacheKey);
       if (cached) {
         state.sourceType = "live";
         state.cityName = cityLabel || cached.cityName || `${latStr}, ${lonStr}`;
-        state.currentLat = latStr;
-        state.currentLon = lonStr;
+        state.currentLat = latStr; state.currentLon = lonStr;
         state.isGpsCurrent = Boolean(opts.isGps);
         state.locationMeta = `${latStr}, ${lonStr}`;
-        state.updateTime = cached.updateTime;
         state.now = cached.now;
+        state.updateTime = cached.updateTime;
         state.hourly = cached.hourly;
         state.daily = cached.daily;
+        state.airQuality = cached.airQuality;
+        state.alerts = cached.alerts;
+        state.dismissedAlertsSig = "";
         state.selectedDate = cached.daily[0]?.fxDate || null;
-        state.apiConfig.lastLat = latStr;
-        state.apiConfig.lastLon = lonStr;
-        state.apiConfig.lastName = state.cityName;
-        persistConfig();
-        setModalError("");
-        renderAll();
-        if (!opts.silent) {
-          showToast(`已切换至 ${state.cityName}（缓存）`, "success");
-        }
+        state.apiConfig.lastLat = latStr; state.apiConfig.lastLon = lonStr; state.apiConfig.lastName = state.cityName;
+        persistConfig(); setModalError(""); renderAll();
+        if (!opts.silent) showToast(`已切换至 ${state.cityName}（缓存）`, "success");
         return true;
       }
     }
 
+    const headers = buildApiHeaders();
     try {
-      const fetchJson = async (url) => {
-        const r = await fetch(url, { headers, cache: "no-store" });
+      const fetchJson = async (rel) => {
+        const r = await fetch(buildApiUrl(rel), { headers, cache: "no-store" });
         const j = await r.json();
         return { ok: r.ok, status: r.status, data: j };
       };
 
-      const [dailyRes, curRes, hourlyRes] = await Promise.allSettled([
-        fetchJson(`${base}/weather/v1/daily/${latStr}/${lonStr}?days=${encodeURIComponent(days)}&lang=zh&localTime=true`),
-        fetchJson(`${base}/weather/v1/current/${latStr}/${lonStr}?lang=zh&localTime=true`),
-        fetchJson(`${base}/weather/v1/hourly/${latStr}/${lonStr}?hours=24&lang=zh&localTime=true`),
+      const [dailyRes, curRes, hourlyRes, aqiRes, alertRes] = await Promise.allSettled([
+        fetchJson(`weather/v1/daily/${latStr}/${lonStr}?days=${encodeURIComponent(days)}&lang=zh&localTime=true`),
+        fetchJson(`weather/v1/current/${latStr}/${lonStr}?lang=zh&localTime=true`),
+        fetchJson(`weather/v1/hourly/${latStr}/${lonStr}?hours=24&lang=zh&localTime=true`),
+        fetchJson(`airquality/v1/current/${latStr}/${lonStr}?lang=zh`),
+        fetchJson(`weatheralert/v1/current/${latStr}/${lonStr}?lang=zh&localTime=true`),
       ]);
 
-      if (dailyRes.status !== "fulfilled") {
-        throw new Error("网络请求失败或被浏览器 CORS 拦截");
-      }
+      if (dailyRes.status !== "fulfilled") throw new Error("网络请求失败或被浏览器 CORS 拦截");
       const dPack = dailyRes.value;
       if (!dPack.ok || !Array.isArray(dPack.data?.days) || !dPack.data.days.length) {
         throw new Error(parseApiError(dPack.data, dPack.status));
@@ -1780,37 +1949,34 @@
       const curData = curRes.status === "fulfilled" && curRes.value.ok ? adaptV1Current(curRes.value.data) : null;
       const hourlyData = hourlyRes.status === "fulfilled" && hourlyRes.value.ok ? adaptV1Hourly(hourlyRes.value.data?.hours) : [];
       const dailyData = adaptV1Daily(dPack.data.days);
+      const aqiData = aqiRes.status === "fulfilled" && aqiRes.value.ok && Array.isArray(aqiRes.value.data?.indexes) ? aqiRes.value.data : null;
+      const alertData = alertRes.status === "fulfilled" && alertRes.value.ok ? adaptV1Alerts(alertRes.value.data) : [];
 
       state.sourceType = "live";
       state.cityName = cityLabel || `${latStr}, ${lonStr}`;
-      state.currentLat = latStr;
-      state.currentLon = lonStr;
+      state.currentLat = latStr; state.currentLon = lonStr;
       state.isGpsCurrent = Boolean(opts.isGps);
       state.locationMeta = `${latStr}, ${lonStr}`;
-      state.updateTime = curData?.obsTime || new Date().toISOString();
       state.now = curData;
+      state.updateTime = curData?.obsTime || new Date().toISOString();
       state.hourly = hourlyData;
       state.daily = dailyData;
+      state.airQuality = aqiData;
+      state.alerts = alertData;
+      state.dismissedAlertsSig = "";
       state.selectedDate = dailyData[0].fxDate;
 
-      state.apiConfig.lastLat = latStr;
-      state.apiConfig.lastLon = lonStr;
-      state.apiConfig.lastName = state.cityName;
+      state.apiConfig.lastLat = latStr; state.apiConfig.lastLon = lonStr; state.apiConfig.lastName = state.cityName;
       persistConfig();
 
       writeWeatherCache(cacheKey, {
-        cityName: state.cityName,
-        updateTime: state.updateTime,
-        now: curData,
-        hourly: hourlyData,
-        daily: dailyData,
+        cityName: state.cityName, updateTime: state.updateTime,
+        now: curData, hourly: hourlyData, daily: dailyData,
+        airQuality: aqiData, alerts: alertData,
       });
 
-      setModalError("");
-      renderAll();
-      if (!opts.silent) {
-        showToast(`已切换至 ${state.cityName}（${dailyData.length} 天预报）`, "success");
-      }
+      setModalError(""); renderAll();
+      if (!opts.silent) showToast(`已切换至 ${state.cityName}（${dailyData.length} 天预报）`, "success");
       return true;
     } catch (err) {
       const msg = err.message || "获取天气失败";
@@ -1820,26 +1986,19 @@
     }
   }
 
-  /* -------------------- Browser GPS Auto-Location -------------------- */
+  /* -------------------- GPS Auto-Location -------------------- */
   function getBrowserPosition() {
     return new Promise((resolve, reject) => {
-      if (!navigator.geolocation) {
-        reject(new Error("当前浏览器不支持地理定位，请直接搜索城市。"));
-        return;
-      }
+      if (!navigator.geolocation) { reject(new Error("当前浏览器不支持地理定位，请直接搜索城市。")); return; }
       navigator.geolocation.getCurrentPosition(
         (pos) => resolve(pos.coords),
         (err) => {
           if (err.code === 1) {
-            const fileTip = location.protocol === "file:" ? "（本地 file:// 打开常被浏览器拦截定位，建议部署到 HTTPS / localhost 或直接搜索城市）" : "";
-            reject(new Error(`定位权限被拒绝，请在浏览器设置中允许访问位置信息${fileTip}`));
-          } else if (err.code === 2) {
-            reject(new Error("无法获取 GPS 位置信号，请检查设备定位开关或直接搜索城市。"));
-          } else if (err.code === 3) {
-            reject(new Error("定位超时，请重试或直接搜索城市。"));
-          } else {
-            reject(new Error(`定位失败：${err.message || "未知错误"}`));
-          }
+            const tip = location.protocol === "file:" ? "（本地 file:// 常被浏览器限制 GPS，部署到 Cloudflare Pages HTTPS 后即可正常使用）" : "";
+            reject(new Error(`定位权限被拒绝，请在浏览器设置中允许访问位置信息${tip}`));
+          } else if (err.code === 2) reject(new Error("无法获取 GPS 信号，请检查定位开关或直接搜索城市。"));
+          else if (err.code === 3) reject(new Error("定位超时，请重试或直接搜索城市。"));
+          else reject(new Error(`定位失败：${err.message || "未知错误"}`));
         },
         { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
       );
@@ -1848,32 +2007,19 @@
 
   async function locateAndLoad(silent = false) {
     if (!hasValidCreds()) {
-      if (!silent) {
-        showToast("请先点击「API 设置」填写 API_HOST 和 API_KEY", "error");
-        openModal();
-      }
+      if (!silent) { showToast("请先在「API 设置」填写 API_HOST 和 API_KEY", "error"); openModal(); }
       return false;
     }
     const btn = $("btnLocate");
-    btn.classList.add("locating");
-    btn.disabled = true;
-    btn.querySelector("span").textContent = "定位中";
-
+    btn.classList.add("locating"); btn.disabled = true; btn.querySelector("span").textContent = "定位中";
     try {
       const coords = await getBrowserPosition();
-      const lat = coords.latitude.toFixed(2);
-      const lon = coords.longitude.toFixed(2);
-
-      // Reverse lookup via QWeather GeoAPI (GeoAPI uses lon,lat order)
+      const lat = coords.latitude.toFixed(2), lon = coords.longitude.toFixed(2);
       let resolvedName = `${lat}, ${lon}`;
       try {
         const list = await geoLookup(`${lon},${lat}`, 1);
-        if (list.length) {
-          const loc = list[0];
-          resolvedName = loc.name || resolvedName;
-        }
+        if (list[0]?.name) resolvedName = list[0].name;
       } catch {}
-
       const ok = await fetchWeatherByCoords(lat, lon, resolvedName, { isGps: true, silent });
       if (ok && !silent) showToast(`📍 已定位至：${resolvedName}`, "success");
       return ok;
@@ -1881,61 +2027,39 @@
       if (!silent) showToast(err.message || "定位失败", "error");
       return false;
     } finally {
-      btn.classList.remove("locating");
-      btn.disabled = false;
-      btn.querySelector("span").textContent = "定位";
+      btn.classList.remove("locating"); btn.disabled = false; btn.querySelector("span").textContent = "定位";
     }
   }
 
-  /* -------------------- Top Search Bar -------------------- */
-  function closeSearchDropdown() {
-    $("searchDropdown").classList.remove("open");
-  }
-
+  /* -------------------- Top Search -------------------- */
+  function closeSearchDropdown() { $("searchDropdown").classList.remove("open"); }
   async function handleTopSearch() {
     const q = $("topSearchInput").value.trim().replace(/，/g, ",");
     if (!q) return;
-    if (!hasValidCreds()) {
-      showToast("请先在「API 设置」中填写 API_HOST 和 API_KEY", "error");
-      openModal();
-      return;
-    }
+    if (!hasValidCreds()) { showToast("请先在「API 设置」填写 API_HOST 和 API_KEY", "error"); openModal(); return; }
     const dd = $("searchDropdown");
     const m = q.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
     if (m) {
       const lat = Number(m[1]).toFixed(2), lon = Number(m[2]).toFixed(2);
       closeSearchDropdown();
       let name = `${lat}, ${lon}`;
-      try {
-        const list = await geoLookup(`${lon},${lat}`, 1);
-        if (list[0]?.name) name = list[0].name;
-      } catch {}
+      try { const list = await geoLookup(`${lon},${lat}`, 1); if (list[0]?.name) name = list[0].name; } catch {}
       await fetchWeatherByCoords(lat, lon, name, { isGps: false });
       return;
     }
-
-    dd.innerHTML = `<div class="search-empty">正在搜索「${esc(q)}」...</div>`;
-    dd.classList.add("open");
+    dd.innerHTML = `<div class="search-empty">正在搜索「${esc(q)}」...</div>`; dd.classList.add("open");
     try {
       const list = await geoLookup(q, 6);
-      if (!list.length) {
-        dd.innerHTML = `<div class="search-empty">未找到「${esc(q)}」相关城市</div>`;
-        return;
-      }
+      if (!list.length) { dd.innerHTML = `<div class="search-empty">未找到「${esc(q)}」相关城市</div>`; return; }
       if (list.length === 1) {
-        const loc = list[0];
-        closeSearchDropdown();
-        $("topSearchInput").value = "";
-        await fetchWeatherByCoords(loc.lat, loc.lon, loc.name, { isGps: false });
+        closeSearchDropdown(); $("topSearchInput").value = "";
+        await fetchWeatherByCoords(list[0].lat, list[0].lon, list[0].name, { isGps: false });
         return;
       }
-      dd.innerHTML = list.map((loc, i) => {
+      dd.innerHTML = list.map((loc) => {
         const sub = [loc.adm2, loc.adm1, loc.country].filter((v, idx, arr) => v && arr.indexOf(v) === idx && v !== loc.name).join(" · ");
-        return `<div class="search-opt" data-lat="${esc(loc.lat)}" data-lon="${esc(loc.lon)}" data-name="${esc(loc.name)}" data-idx="${i}">
-          <div>
-            <div class="search-opt-name">${esc(loc.name)}</div>
-            <div class="search-opt-sub">${esc(sub || loc.country || "")}</div>
-          </div>
+        return `<div class="search-opt" data-lat="${esc(loc.lat)}" data-lon="${esc(loc.lon)}" data-name="${esc(loc.name)}">
+          <div><div class="search-opt-name">${esc(loc.name)}</div><div class="search-opt-sub">${esc(sub || loc.country || "")}</div></div>
           <div class="search-opt-coord">${Number(loc.lat).toFixed(2)}, ${Number(loc.lon).toFixed(2)}</div>
         </div>`;
       }).join("");
@@ -1944,7 +2068,7 @@
     }
   }
 
-  /* -------------------- JSON Import & CSV Export -------------------- */
+  /* -------------------- JSON Import / CSV Export -------------------- */
   function importWeatherJson(text, cityLabel) {
     try {
       const obj = JSON.parse(text);
@@ -1953,47 +2077,42 @@
         state.now = obj.validTime ? adaptV1Current(obj) : null;
         state.hourly = Array.isArray(obj.hours) ? adaptV1Hourly(obj.hours) : [];
       } else if (Array.isArray(obj.daily) && obj.daily.length) {
-        state.daily = obj.daily;
-        state.now = obj.now || null;
-        state.hourly = Array.isArray(obj.hourly) ? obj.hourly : [];
-      } else {
-        throw new Error("未识别到 days (v1) 或 daily (v7) 预报数组");
-      }
-      state.sourceType = "file";
-      state.cityName = cityLabel?.trim() || "导入城市";
-      state.currentLat = ""; state.currentLon = ""; state.isGpsCurrent = false;
-      state.locationMeta = "本地 JSON";
+        state.daily = obj.daily; state.now = obj.now || null; state.hourly = Array.isArray(obj.hourly) ? obj.hourly : [];
+      } else throw new Error("未识别到 days (v1) 或 daily (v7) 预报数组");
+      state.sourceType = "file"; state.cityName = cityLabel?.trim() || "导入城市";
+      state.currentLat = ""; state.currentLon = ""; state.isGpsCurrent = false; state.locationMeta = "本地 JSON";
+      state.airQuality = Array.isArray(obj.indexes) ? obj : null;
+      state.alerts = adaptV1Alerts(obj);
+      state.dismissedAlertsSig = "";
       state.updateTime = obj.updateTime || obj.validTime || new Date().toISOString();
       state.selectedDate = state.daily[0].fxDate;
-      renderAll(); closeModal();
-      showToast(`已成功导入 ${state.daily.length} 天预报数据`, "success");
-    } catch (err) {
-      showToast(`JSON 解析失败：${err.message}`, "error");
-    }
+      renderAll(); closeModal(); showToast(`已成功导入 ${state.daily.length} 天预报数据`, "success");
+    } catch (err) { showToast(`JSON 解析失败：${err.message}`, "error"); }
   }
 
   function exportCSV() {
-    const list = getVisibleDaily();
-    if (!list.length) return;
+    const list = getVisibleDaily(); if (!list.length) return;
     const header = ["日期", "星期", "白天天气", "夜间天气", "最高温(℃)", "最低温(℃)", "降水量(mm)", "降水概率(%)", "相对湿度(%)", "紫外线", "白天风向", "白天风力", "日出", "日落"];
-    const rows = list.map((d) => [
-      d.fxDate, formatWeekday(d.fxDate), d.textDay, d.textNight || d.textDay,
-      d.tempMax, d.tempMin, d.precip ?? "0.0", d.pop ?? "0", d.humidity ?? "",
-      d.uvIndex ?? "", d.windDirDay ?? "", formatWindScale(d.windScaleDay), d.sunrise ?? "", d.sunset ?? "",
-    ]);
+    const rows = list.map((d) => [d.fxDate, formatWeekday(d.fxDate), d.textDay, d.textNight || d.textDay, d.tempMax, d.tempMin, d.precip ?? "0.0", d.pop ?? "0", d.humidity ?? "", d.uvIndex ?? "", d.windDirDay ?? "", formatWindScale(d.windScaleDay), d.sunrise ?? "", d.sunset ?? ""]);
     const csv = "\uFEFF" + [header, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `${state.cityName}_${list.length}天天气预报.csv`; a.click();
-    URL.revokeObjectURL(url);
-    showToast("CSV 表格已导出", "success");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" }), url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = `${state.cityName}_${list.length}天天气预报.csv`; a.click();
+    URL.revokeObjectURL(url); showToast("CSV 表格已导出", "success");
   }
 
-  /* -------------------- Modal & Event Bindings -------------------- */
+  /* -------------------- Modals & Events -------------------- */
   function openModal() {
     setModalError("");
     $("settingsModal").classList.add("open");
+    $("directCredsGroup").classList.toggle("hidden", state.proxyMode);
+    $("rememberRow").classList.toggle("hidden", state.proxyMode);
+    if (state.proxyMode) {
+      $("modeHintBox").innerHTML = `✅ 当前运行在 <strong>Cloudflare Pages 安全代理模式</strong>：API Key 已保存在服务端环境变量中，前端零泄露。直接修改预报天数或自动定位偏好即可（已内置 10 分钟缓存）。`;
+    } else if (state.proxyUnconfigured) {
+      $("modeHintBox").innerHTML = `⚠️ 检测到 <code>/api/health</code> 在线，但服务端环境变量尚未生效（<code>configured: false</code>）。请核对 Cloudflare 后台 <strong>Production 环境变量名</strong>并<strong>重新部署</strong>一次；也可暂时在下方直填。`;
+    } else {
+      $("modeHintBox").innerHTML = `填写你的和风 <strong>API_HOST</strong> 和 <strong>API_KEY</strong> 后，直接在页面顶部搜索城市或点击<strong>「定位」</strong>即可切换（已内置 10 分钟缓存省额度）。`;
+    }
     $("inputHost").value = state.apiConfig.host || "";
     $("inputKey").value = state.apiConfig.key || "";
     $("inputDays").value = state.apiConfig.days || "30";
@@ -2001,68 +2120,43 @@
     $("chkAutoLocate").checked = Boolean(state.apiConfig.autoLocate);
   }
   function closeModal() { $("settingsModal").classList.remove("open"); }
+  function closeAlertModal() { $("alertModal").classList.remove("open"); }
 
   function bindEvents() {
     $("btnSettings").addEventListener("click", openModal);
     $("btnCloseModal").addEventListener("click", closeModal);
     $("settingsModal").addEventListener("click", (e) => { if (e.target === $("settingsModal")) closeModal(); });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeModal(); closeSearchDropdown(); }
-    });
+    $("btnCloseAlertModal").addEventListener("click", closeAlertModal);
+    $("btnAckAlertModal").addEventListener("click", closeAlertModal);
+    $("alertModal").addEventListener("click", (e) => { if (e.target === $("alertModal")) closeAlertModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); closeAlertModal(); closeSearchDropdown(); } });
 
-    // Direct search bar
     $("btnTopSearch").addEventListener("click", handleTopSearch);
-    $("topSearchInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); handleTopSearch(); }
-    });
+    $("topSearchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); handleTopSearch(); } });
     $("searchDropdown").addEventListener("click", async (e) => {
-      const opt = e.target.closest(".search-opt");
-      if (!opt) return;
-      closeSearchDropdown();
-      $("topSearchInput").value = "";
+      const opt = e.target.closest(".search-opt"); if (!opt) return;
+      closeSearchDropdown(); $("topSearchInput").value = "";
       await fetchWeatherByCoords(opt.dataset.lat, opt.dataset.lon, opt.dataset.name, { isGps: false });
     });
-
-    // Auto locate
     $("btnLocate").addEventListener("click", () => locateAndLoad(false));
 
-    // Favorite bar
     $("favBar").addEventListener("click", async (e) => {
       const rm = e.target.closest("[data-rm]");
-      if (rm) {
-        e.stopPropagation();
-        const idx = Number(rm.dataset.rm);
-        state.favs.splice(idx, 1);
-        saveFavs(); renderFavBar();
-        return;
-      }
-      const chip = e.target.closest(".fav-chip");
-      if (!chip) return;
-      const fav = state.favs[Number(chip.dataset.idx)];
-      if (!fav) return;
-      if (hasValidCreds()) {
-        await fetchWeatherByCoords(fav.lat, fav.lon, fav.name, { isGps: false });
-      } else {
-        showToast("请先填写 API_HOST 和 API_KEY 后切换城市", "error");
-        openModal();
-      }
+      if (rm) { e.stopPropagation(); state.favs.splice(Number(rm.dataset.rm), 1); saveFavs(); renderFavBar(); return; }
+      const chip = e.target.closest(".fav-chip"); if (!chip) return;
+      const fav = state.favs[Number(chip.dataset.idx)]; if (!fav) return;
+      if (hasValidCreds()) await fetchWeatherByCoords(fav.lat, fav.lon, fav.name, { isGps: false });
+      else { showToast("请先在「API 设置」填写 API_HOST 和 API_KEY", "error"); openModal(); }
     });
 
-    // Star/unstar current city
     $("btnStarCity").addEventListener("click", () => {
       if (!state.currentLat || !state.currentLon) return;
       const idx = state.favs.findIndex((f) => Math.abs(Number(f.lat) - Number(state.currentLat)) < 0.05 && Math.abs(Number(f.lon) - Number(state.currentLon)) < 0.05);
-      if (idx >= 0) {
-        state.favs.splice(idx, 1);
-        showToast(`已取消收藏 ${state.cityName}`, "info");
-      } else {
-        state.favs.unshift({ name: state.cityName, lat: state.currentLat, lon: state.currentLon });
-        showToast(`已收藏 ${state.cityName}`, "success");
-      }
+      if (idx >= 0) { state.favs.splice(idx, 1); showToast(`已取消收藏 ${state.cityName}`, "info"); }
+      else { state.favs.unshift({ name: state.cityName, lat: state.currentLat, lon: state.currentLon }); showToast(`已收藏 ${state.cityName}`, "success"); }
       saveFavs(); renderFavBar();
     });
 
-    // Modal tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -2071,7 +2165,6 @@
       });
     });
 
-    // Theme toggle
     $("btnTheme").addEventListener("click", () => {
       const isLight = document.body.classList.toggle("light-mode");
       localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
@@ -2081,59 +2174,32 @@
       drawTrendChart();
     });
 
-    // Refresh (bypass cache)
     $("btnRefresh").addEventListener("click", () => {
-      if (hasValidCreds() && state.currentLat && state.currentLon) {
-        fetchWeatherByCoords(state.currentLat, state.currentLon, state.cityName, { isGps: state.isGpsCurrent, force: true });
-      } else {
-        showToast("请先点击「API 设置」连接和风 API", "info"); openModal();
-      }
+      if (hasValidCreds() && state.currentLat && state.currentLon) fetchWeatherByCoords(state.currentLat, state.currentLon, state.cityName, { isGps: state.isGpsCurrent, force: true });
+      else { showToast("请先连接和风 API", "info"); openModal(); }
     });
-
     $("btnExport").addEventListener("click", exportCSV);
 
-    // Save & connect API
     $("btnSaveAndConnect").addEventListener("click", async () => {
-      const host = normalizeHost($("inputHost").value);
-      const key = $("inputKey").value.trim();
-      const days = $("inputDays").value;
-      const autoLocate = $("chkAutoLocate").checked;
-      if (!host || !key) {
-        setModalError("请填写完整的 API_HOST 和 API_KEY");
-        return;
+      const days = $("inputDays").value, autoLocate = $("chkAutoLocate").checked;
+      if (!state.proxyMode) {
+        const host = normalizeHost($("inputHost").value), key = $("inputKey").value.trim();
+        if (!host || !key) { setModalError("请填写完整的 API_HOST 和 API_KEY"); return; }
+        state.apiConfig.host = host; state.apiConfig.key = key;
       }
-      state.apiConfig.host = host;
-      state.apiConfig.key = key;
-      state.apiConfig.days = days;
-      state.apiConfig.autoLocate = autoLocate;
-
-      const btn = $("btnSaveAndConnect");
-      btn.disabled = true; btn.textContent = "连接中...";
+      state.apiConfig.days = days; state.apiConfig.autoLocate = autoLocate;
+      const btn = $("btnSaveAndConnect"); btn.disabled = true; btn.textContent = "连接中...";
       try {
         let ok = false;
-        if (autoLocate) {
-          ok = await locateAndLoad(false);
-        }
-        if (!ok) {
-          ok = await fetchWeatherByCoords(
-            state.apiConfig.lastLat || "35.01",
-            state.apiConfig.lastLon || "104.64",
-            state.apiConfig.lastName || "陇西",
-            { inModal: true, force: true }
-          );
-        }
-        if (ok) {
-          if ($("chkRemember").checked) localStorage.setItem(STORAGE_KEY, JSON.stringify(state.apiConfig));
-          closeModal();
-        }
-      } finally {
-        btn.disabled = false; btn.textContent = "保存并连接";
-      }
+        if (autoLocate) ok = await locateAndLoad(false);
+        if (!ok) ok = await fetchWeatherByCoords(state.apiConfig.lastLat || "35.01", state.apiConfig.lastLon || "104.64", state.apiConfig.lastName || "陇西", { inModal: true, force: true });
+        if (ok) { persistConfig(); closeModal(); }
+      } finally { btn.disabled = false; btn.textContent = "保存并连接"; }
     });
 
     $("btnUseDemo").addEventListener("click", () => {
       const demo = buildDemoData();
-      Object.assign(state, demo, { selectedDate: demo.daily[0].fxDate });
+      Object.assign(state, demo, { selectedDate: demo.daily[0].fxDate, dismissedAlertsSig: "" });
       renderAll(); closeModal(); showToast("已切换至演示数据", "info");
     });
 
@@ -2142,36 +2208,23 @@
       sessionStorage.removeItem(CACHE_KEY);
       memCache.clear();
       state.apiConfig = { host: "", key: "", days: "30", autoLocate: false, lastLat: "35.01", lastLon: "104.64", lastName: "陇西" };
-      $("inputHost").value = ""; $("inputKey").value = "";
-      $("chkRemember").checked = false; $("chkAutoLocate").checked = false;
-      setModalError("");
-      showToast("已清除本地保存的 API 配置与缓存", "success");
+      $("inputHost").value = ""; $("inputKey").value = ""; $("chkRemember").checked = false; $("chkAutoLocate").checked = false;
+      setModalError(""); showToast("已清除本地配置与缓存", "success");
     });
 
-    // File import
     const drop = $("fileDrop"), fileInput = $("jsonFileInput");
     drop.addEventListener("click", () => fileInput.click());
     drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.style.borderColor = "var(--accent)"; });
     drop.addEventListener("dragleave", () => { drop.style.borderColor = ""; });
-    drop.addEventListener("drop", (e) => {
-      e.preventDefault(); drop.style.borderColor = "";
-      if (e.dataTransfer.files[0]) readJsonFile(e.dataTransfer.files[0]);
-    });
-    fileInput.addEventListener("change", () => {
-      if (fileInput.files[0]) readJsonFile(fileInput.files[0]);
-      fileInput.value = "";
-    });
+    drop.addEventListener("drop", (e) => { e.preventDefault(); drop.style.borderColor = ""; if (e.dataTransfer.files[0]) readJsonFile(e.dataTransfer.files[0]); });
+    fileInput.addEventListener("change", () => { if (fileInput.files[0]) readJsonFile(fileInput.files[0]); fileInput.value = ""; });
     function readJsonFile(file) {
       const reader = new FileReader();
-      reader.onload = () => {
-        $("jsonTextarea").value = String(reader.result || "");
-        importWeatherJson(String(reader.result || ""), $("jsonCityName").value);
-      };
+      reader.onload = () => { $("jsonTextarea").value = String(reader.result || ""); importWeatherJson(String(reader.result || ""), $("jsonCityName").value); };
       reader.readAsText(file, "utf-8");
     }
     $("btnParseJson").addEventListener("click", () => {
-      const text = $("jsonTextarea").value.trim();
-      if (!text) return showToast("请先选择 JSON 文件或粘贴内容", "error");
+      const text = $("jsonTextarea").value.trim(); if (!text) return showToast("请先选择 JSON 文件或粘贴内容", "error");
       importWeatherJson(text, $("jsonCityName").value);
     });
 
@@ -2181,23 +2234,16 @@
       btn.classList.add("active"); state.range = btn.dataset.range;
       renderInsights(); renderDailyListAndCalendar(); renderDetailPanel(); drawTrendChart();
     });
-
     $("viewSwitch").addEventListener("click", (e) => {
       const btn = e.target.closest(".seg-btn"); if (!btn) return;
       document.querySelectorAll("#viewSwitch .seg-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active"); state.viewMode = btn.dataset.view;
       renderDailyListAndCalendar();
     });
-
-    const selectDay = (e) => {
-      const item = e.target.closest("[data-date]"); if (!item) return;
-      state.selectedDate = item.dataset.date;
-      renderDailyListAndCalendar(); renderDetailPanel();
-    };
+    const selectDay = (e) => { const item = e.target.closest("[data-date]"); if (!item) return; state.selectedDate = item.dataset.date; renderDailyListAndCalendar(); renderDetailPanel(); };
     $("dailyListView").addEventListener("click", selectDay);
     $("calendarGrid").addEventListener("click", selectDay);
 
-    // Chart hover / touch (with auto-hide on mobile)
     const canvas = $("trendCanvas"), tooltip = $("chartTooltip");
     let touchHideTimer = null;
     const hideTooltip = () => {
@@ -2231,12 +2277,7 @@
     canvas.addEventListener("touchmove", (e) => { clearTimeout(touchHideTimer); if (e.touches[0]) handlePointer(e.touches[0].clientX); }, { passive: true });
     canvas.addEventListener("touchend", () => { clearTimeout(touchHideTimer); touchHideTimer = setTimeout(hideTooltip, 2200); }, { passive: true });
     canvas.addEventListener("touchcancel", hideTooltip, { passive: true });
-    canvas.addEventListener("click", () => {
-      if (state.hoverIndex >= 0 && state.chartPoints[state.hoverIndex]) {
-        state.selectedDate = state.chartPoints[state.hoverIndex].d.fxDate;
-        renderDailyListAndCalendar(); renderDetailPanel();
-      }
-    });
+    canvas.addEventListener("click", () => { if (state.hoverIndex >= 0 && state.chartPoints[state.hoverIndex]) { state.selectedDate = state.chartPoints[state.hoverIndex].d.fxDate; renderDailyListAndCalendar(); renderDetailPanel(); } });
     canvas.addEventListener("mouseleave", hideTooltip);
 
     document.addEventListener("click", (e) => {
@@ -2259,35 +2300,55 @@
     bindEvents();
     renderAll();
 
-    // Backward-compatible config migration
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (saved && saved.host && saved.key) {
-        let lat = saved.lastLat || "35.01";
-        let lon = saved.lastLon || "104.64";
-        let name = saved.lastName || saved.cityName || "陇西";
-        const cm = String(saved.location || "").match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
-        if (!saved.lastLat && cm) { lat = Number(cm[1]).toFixed(2); lon = Number(cm[2]).toFixed(2); }
-        state.apiConfig = {
-          host: normalizeHost(saved.host),
-          key: saved.key,
-          days: String(saved.days || "30"),
-          autoLocate: Boolean(saved.autoLocate),
-          lastLat: lat, lastLon: lon, lastName: name,
-        };
-        if (state.apiConfig.autoLocate) {
-          const located = await locateAndLoad(true);
-          if (!located) await fetchWeatherByCoords(lat, lon, name, { silent: true });
-        } else {
-          await fetchWeatherByCoords(lat, lon, name, { silent: true });
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch {}
+    if (saved) {
+      let lat = saved.lastLat || "35.01", lon = saved.lastLon || "104.64", name = saved.lastName || saved.cityName || "陇西";
+      const cm = String(saved.location || "").match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+      if (!saved.lastLat && cm) { lat = Number(cm[1]).toFixed(2); lon = Number(cm[2]).toFixed(2); }
+      state.apiConfig = {
+        host: normalizeHost(saved.host || ""), key: saved.key || "", days: String(saved.days || "30"),
+        autoLocate: Boolean(saved.autoLocate), lastLat: lat, lastLon: lon, lastName: name,
+      };
+    }
+
+    // Auto-detect Cloudflare Pages Functions proxy mode when served over http(s)
+    if (location.protocol === "http:" || location.protocol === "https:") {
+      try {
+        const r = await fetch("/api/health", { cache: "no-store" });
+        if (r.ok) {
+          const ct = r.headers.get("content-type") || "";
+          if (ct.includes("application/json")) {
+            const h = await r.json();
+            if (h && h.mode === "proxy") {
+              if (h.configured) {
+                state.proxyMode = true;
+                state.proxyUnconfigured = false;
+                const lbl = $("settingsBtnLabel");
+                if (lbl) lbl.textContent = "设置";
+              } else {
+                state.proxyUnconfigured = true;
+                renderHeader();
+              }
+            }
+          }
         }
+      } catch {}
+    }
+
+    if (hasValidCreds()) {
+      const { lastLat, lastLon, lastName, autoLocate } = state.apiConfig;
+      if (autoLocate) {
+        const ok = await locateAndLoad(true);
+        if (!ok) await fetchWeatherByCoords(lastLat, lastLon, lastName, { silent: true });
+      } else {
+        await fetchWeatherByCoords(lastLat, lastLon, lastName, { silent: true });
       }
-    } catch {}
+    }
   }
 
   init();
 })();
 </script>
-<script src="https://akfgo.vod88.top/widget.js?bot_id=bot_25y6k4"></script>
 </body>
 </html>
